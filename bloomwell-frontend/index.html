@@ -1,0 +1,3834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloomWell – PCOS Information & Lifestyle Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --rose: #e8547a;
+            --rose-light: #f2789a;
+            --blush: #fce4ec;
+            --blush-mid: #f8bbd0;
+            --petal: #fff0f5;
+            --deep-rose: #c2185b;
+            --coral: #f06292;
+            --mauve: #ad1457;
+            --cream: #fff8f9;
+            --text-dark: #2d1b2e;
+            --text-mid: #6b3a5a;
+            --text-soft: #a0607a;
+            --white: #ffffff;
+            --shadow: 0 8px 32px rgba(232, 84, 122, 0.12);
+            --shadow-hover: 0 16px 48px rgba(232, 84, 122, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ─── CURSOR ─────────────────────────────────── */
+        .cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--rose);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease;
+            mix-blend-mode: multiply;
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--rose-light);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.4s cubic-bezier(.175, .885, .32, 1.275);
+            opacity: 0.6;
+        }
+
+        /* ─── NAVBAR ──────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 248, 249, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(248, 187, 208, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            padding: 12px 60px;
+            box-shadow: 0 4px 30px rgba(232, 84, 122, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(232, 84, 122, 0.35);
+        }
+
+        .logo-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .logo-text span {
+            color: var(--rose);
+        }
+
+        .logo-sub {
+            font-size: 0.62rem;
+            color: var(--text-soft);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mid);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rose);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 16px rgba(232, 84, 122, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232, 84, 122, 0.4) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--rose);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ─── HERO ────────────────────────────────────── */
+        #home {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 100px 60px 60px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, var(--cream) 0%, var(--blush) 100%);
+        }
+
+        .hero-bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .hbc1 {
+            width: 700px;
+            height: 700px;
+            background: var(--rose);
+            right: -200px;
+            top: -150px;
+            animation: floatBig 12s ease-in-out infinite;
+        }
+
+        .hbc2 {
+            width: 400px;
+            height: 400px;
+            background: var(--coral);
+            left: -80px;
+            bottom: -100px;
+            animation: floatBig 9s ease-in-out infinite reverse;
+        }
+
+        .hbc3 {
+            width: 200px;
+            height: 200px;
+            background: var(--deep-rose);
+            left: 40%;
+            top: 20%;
+            animation: floatBig 7s ease-in-out infinite 2s;
+        }
+
+        @keyframes floatBig {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(20px, -30px) scale(1.05);
+            }
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(232, 84, 122, 0.1);
+            color: var(--rose);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            border: 1px solid rgba(232, 84, 122, 0.2);
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s forwards;
+        }
+
+        .hero-badge::before {
+            content: '✦';
+            font-size: 0.7rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            line-height: 1.1;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.4s forwards;
+        }
+
+        .hero-title em {
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 36px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.6s forwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.8s forwards;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(232, 84, 122, 0.35);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(232, 84, 122, 0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--rose);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--rose);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--rose);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            margin-top: 48px;
+            opacity: 0;
+            animation: fadeUp 0.8s 1s forwards;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--rose);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-soft);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 1.2s 0.5s forwards;
+        }
+
+        .hero-card-stack {
+            position: relative;
+            width: 420px;
+            height: 480px;
+        }
+
+        .hcard {
+            position: absolute;
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .hcard-main {
+            width: 320px;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(145deg, #fff, var(--petal));
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .hcard-sub1 {
+            width: 200px;
+            bottom: 60px;
+            left: 0;
+            animation: floatCard 8s ease-in-out infinite 1s;
+        }
+
+        .hcard-sub2 {
+            width: 180px;
+            top: 20px;
+            right: 10px;
+            animation: floatCard 7s ease-in-out infinite 2s;
+        }
+
+        @keyframes floatCard {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .hcard-main .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .pcos-ring {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+
+        .pcos-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .ring-track {
+            fill: none;
+            stroke: var(--blush-mid);
+            stroke-width: 8;
+        }
+
+        .ring-fill {
+            fill: none;
+            stroke: url(#roseGrad);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 340;
+            stroke-dashoffset: 85;
+        }
+
+        .ring-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-pct {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--rose);
+            font-weight: 700;
+        }
+
+        .ring-lbl {
+            font-size: 0.65rem;
+            color: var(--text-soft);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hcard-main p {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .mini-pill {
+            display: inline-block;
+            background: var(--blush);
+            color: var(--rose);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin: 2px;
+        }
+
+        .hcard-sub1 .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .hcard-sub1 .card-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--rose);
+        }
+
+        .hcard-sub1 .card-lbl {
+            font-size: 0.72rem;
+            color: var(--text-soft);
+        }
+
+        .hcard-sub2 {
+            text-align: center;
+        }
+
+        .hcard-sub2 .card-icon {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .hcard-sub2 .card-title {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .hcard-sub2 .card-sub {
+            font-size: 0.72rem;
+            color: var(--text-soft);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ─── SECTIONS BASE ───────────────────────────── */
+        section {
+            padding: 100px 60px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--rose);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--rose);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-title em {
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        .section-desc {
+            font-size: 1rem;
+            color: var(--text-soft);
+            line-height: 1.7;
+            max-width: 560px;
+            font-weight: 300;
+        }
+
+        /* ─── ABOUT PCOS ──────────────────────────────── */
+        #about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .acard {
+            background: linear-gradient(145deg, var(--cream), var(--petal));
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid var(--blush-mid);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .acard:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--rose-light);
+        }
+
+        .acard-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .acard-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .acard p {
+            font-size: 0.82rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        .acard-wide {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+        }
+
+        .acard-wide .acard-title {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .acard-wide p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .acard-wide .acard-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        /* ─── SYMPTOMS ────────────────────────────────── */
+        .symptoms-strip {
+            background: linear-gradient(135deg, var(--text-dark) 0%, var(--mauve) 100%);
+            padding: 60px;
+            border-radius: 32px;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .symptoms-strip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .symptoms-strip h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .symptoms-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .symptom-tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .symptom-tag:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .symptom-tag span {
+            font-size: 1rem;
+        }
+
+        /* ─── DIET & EXERCISE ─────────────────────────── */
+        #diet {
+            background: var(--petal);
+        }
+
+        .diet-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .dtab {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid var(--blush-mid);
+            background: white;
+            color: var(--text-mid);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dtab.active,
+        .dtab:hover {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(232, 84, 122, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeUp 0.5s forwards;
+        }
+
+        .diet-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .dcard {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .dcard:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .dcard-img {
+            height: 160px;
+            background: linear-gradient(135deg, var(--blush), var(--blush-mid));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dcard-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(255, 255, 255, 0.3));
+        }
+
+        .dcard-body {
+            padding: 22px;
+        }
+
+        .dcard-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 8px;
+        }
+
+        .dcard-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .dcard p {
+            font-size: 0.82rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .dcard-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .dpill {
+            background: var(--blush);
+            color: var(--rose);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        /* SEED CYCLING */
+        .seed-section {
+            background: linear-gradient(145deg, var(--text-dark), var(--mauve));
+            border-radius: 32px;
+            padding: 60px;
+            margin-top: 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seed-section::before {
+            content: '🌸';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.04;
+            right: -30px;
+            top: -30px;
+            pointer-events: none;
+        }
+
+        .seed-header {
+            margin-bottom: 48px;
+        }
+
+        .seed-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .seed-header p {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .seed-phases {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .sphase {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .sphase:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-4px);
+        }
+
+        .sphase-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .sphase-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .sphase-icon.follicular {
+            background: rgba(252, 228, 236, 0.2);
+        }
+
+        .sphase-icon.luteal {
+            background: rgba(194, 24, 91, 0.2);
+        }
+
+        .sphase-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+        }
+
+        .sphase-days {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 2px;
+        }
+
+        .seed-list {
+            list-style: none;
+        }
+
+        .seed-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .seed-list li:last-child {
+            border: none;
+        }
+
+        .seed-list li::before {
+            content: '✦';
+            color: var(--rose-light);
+            font-size: 0.6rem;
+        }
+
+        .seed-benefit {
+            background: rgba(232, 84, 122, 0.2);
+            border-left: 3px solid var(--rose);
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Exercise */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .excard {
+            background: white;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .excard:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .excard-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .excard-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .excard p {
+            font-size: 0.78rem;
+            color: var(--text-soft);
+            line-height: 1.5;
+        }
+
+        .excard-badge {
+            display: inline-block;
+            margin-top: 12px;
+            background: var(--blush);
+            color: var(--rose);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── BLOG ────────────────────────────────────── */
+        #blog {
+            background: var(--white);
+        }
+
+        .blog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        .blog-card {
+            background: var(--cream);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .blog-card.featured {
+            grid-row: span 2;
+        }
+
+        .blog-img {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-card.featured .blog-img {
+            height: 280px;
+        }
+
+        .bg-rose {
+            background: linear-gradient(135deg, #fce4ec, #f48fb1);
+        }
+
+        .bg-mauve {
+            background: linear-gradient(135deg, #f3e5f5, #ce93d8);
+        }
+
+        .bg-teal {
+            background: linear-gradient(135deg, #e0f2f1, #80cbc4);
+        }
+
+        .bg-amber {
+            background: linear-gradient(135deg, #fff8e1, #ffe082);
+        }
+
+        .blog-body {
+            padding: 24px;
+        }
+
+        .blog-cat {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 10px;
+        }
+
+        .blog-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .blog-card.featured .blog-title {
+            font-size: 1.4rem;
+        }
+
+        .blog-excerpt {
+            font-size: 0.82rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: var(--text-soft);
+        }
+
+        .blog-avatar {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        /* ─── CHATBOT ─────────────────────────────────── */
+        #chatbot {
+            background: var(--petal);
+        }
+
+        .chatbot-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .chat-window {
+            background: white;
+            border-radius: 28px;
+            box-shadow: var(--shadow-hover);
+            overflow: hidden;
+            border: 1px solid var(--blush-mid);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .chat-avatar {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .chat-info {
+            color: white;
+        }
+
+        .chat-info strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .chat-info span {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .chat-status {
+            margin-left: auto;
+            width: 10px;
+            height: 10px;
+            background: #4ade80;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.1);
+            }
+        }
+
+        .chat-messages {
+            padding: 24px;
+            height: 380px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--blush-mid) transparent;
+        }
+
+        .msg {
+            display: flex;
+            gap: 10px;
+            animation: msgIn 0.4s ease;
+        }
+
+        @keyframes msgIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .msg.user {
+            flex-direction: row-reverse;
+        }
+
+        .msg-bubble {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .msg.bot .msg-bubble {
+            background: var(--blush);
+            color: var(--text-dark);
+            border-radius: 4px 18px 18px 18px;
+        }
+
+        .msg.user .msg-bubble {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+            border-radius: 18px 4px 18px 18px;
+        }
+
+        .msg-ico {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            align-self: flex-end;
+        }
+
+        .msg.bot .msg-ico {
+            background: var(--blush);
+        }
+
+        .msg.user .msg-ico {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .typing {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            padding: 4px 0;
+        }
+
+        .typing span {
+            width: 7px;
+            height: 7px;
+            background: var(--rose-light);
+            border-radius: 50%;
+            animation: typingDot 1.2s ease-in-out infinite;
+        }
+
+        .typing span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingDot {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0.6);
+                opacity: 0.4;
+            }
+
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .chat-input-row {
+            padding: 16px 20px;
+            border-top: 1px solid var(--blush-mid);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--blush-mid);
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.3s;
+            background: var(--petal);
+        }
+
+        .chat-input:focus {
+            border-color: var(--rose);
+        }
+
+        .chat-send {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(232, 84, 122, 0.4);
+        }
+
+        .chat-disclaimer {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-soft);
+            padding: 0 20px 14px;
+            border-top: none;
+        }
+
+        .chat-disclaimer::before {
+            content: '⚕ ';
+        }
+
+        /* ─── DOCTORS ─────────────────────────────────── */
+        #doctors {
+            background: var(--white);
+        }
+
+        .doctors-intro {
+            margin-bottom: 48px;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .doc-card {
+            background: var(--cream);
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid var(--blush-mid);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--rose-light);
+        }
+
+        .doc-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .doc-avatar::after {
+            content: '✓';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 22px;
+            height: 22px;
+            background: var(--rose);
+            color: white;
+            font-size: 0.6rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .doc-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .doc-spec {
+            font-size: 0.75rem;
+            color: var(--rose);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .doc-rating {
+            color: #f59e0b;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .doc-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .doc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(232, 84, 122, 0.35);
+        }
+
+        /* ─── CONSULT CTA ─────────────────────────────── */
+        .consult-cta {
+            background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+            border-radius: 32px;
+            padding: 64px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .consult-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.15), transparent 60%);
+        }
+
+        .consult-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .consult-cta p {
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 500px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+
+        .consult-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--rose);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* ─── FOOTER ──────────────────────────────────── */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo-text {
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            margin: 16px 0;
+            max-width: 280px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-btn:hover {
+            background: var(--rose);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--rose-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-heart {
+            color: var(--rose);
+        }
+
+        /* ─── SCROLL ANIMATIONS ───────────────────────── */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* ── BLOG LIVE CARDS ── */
+        .blog-card {
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(232, 84, 122, 0.18);
+        }
+
+        .comment-card {
+            background: #fff8f9;
+            border-radius: 14px;
+            padding: 16px 20px;
+            border: 1px solid #fce4ec;
+        }
+
+        .comment-card .comment-name {
+            font-weight: 600;
+            color: #2d1b2e;
+            font-size: 0.88rem;
+        }
+
+        .comment-card .comment-text {
+            color: #6b3a5a;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+
+        .comment-card .comment-time {
+            color: #a0607a;
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        .no-comments {
+            text-align: center;
+            color: #a0607a;
+            font-size: 0.88rem;
+            padding: 20px;
+        }
+
+        /* ─── RESPONSIVE ──────────────────────────────── */
+        @media (max-width: 1100px) {
+            #home {
+                grid-template-columns: 1fr;
+                padding: 120px 40px 60px;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diet-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .seed-phases {
+                grid-template-columns: 1fr;
+            }
+
+            .exercise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .blog-card.featured {
+                grid-column: 1/-1;
+            }
+
+            .chatbot-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .doctors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .doctors-intro {
+                margin-bottom: 32px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            nav.scrolled {
+                padding: 10px 24px;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--cream);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 32px;
+                z-index: 999;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1000;
+            }
+
+            section {
+                padding: 60px 24px;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .diet-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doctors-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .seed-section {
+                padding: 36px 24px;
+            }
+
+            .consult-cta {
+                padding: 40px 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="#home" class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 4C14 4 8 8 8 14C8 17.314 10.686 20 14 20C17.314 20 20 17.314 20 14C20 8 14 4 14 4Z"
+                        fill="white" opacity="0.9" />
+                    <circle cx="14" cy="14" r="3" fill="white" opacity="0.5" />
+                    <path d="M14 20V24M10 22H18" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="14" cy="10" r="1.5" fill="white" opacity="0.7" />
+                    <circle cx="10" cy="13" r="1" fill="white" opacity="0.5" />
+                    <circle cx="18" cy="13" r="1" fill="white" opacity="0.5" />
+                </svg>
+            </div>
+            <div>
+                <span class="logo-text">Bloom<span>Well</span></span>
+                <span class="logo-sub">PCOS Support & Wellness</span>
+            </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About PCOS</a></li>
+            <li><a href="#diet">Diet & Exercise</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#chatbot">AI Assistant</a></li>
+            <li><a href="#doctors" class="nav-cta">Consult Now</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- HERO / HOME -->
+    <section id="home">
+        <div class="hero-bg-circle hbc1"></div>
+        <div class="hero-bg-circle hbc2"></div>
+        <div class="hero-bg-circle hbc3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">✦ Your trusted PCOS companion</div>
+            <h1 class="hero-title">
+                Understand &amp; <em>Thrive</em><br>with PCOS
+            </h1>
+            <p class="hero-desc">
+                Evidence-based information, personalized lifestyle guidance, expert-verified diet plans, and 24/7 AI
+                support — everything you need to manage PCOS with confidence and care.
+            </p>
+            <div class="hero-btns">
+                <a href="#about" class="btn-primary">Explore Resources ↓</a>
+                <a href="#chatbot" class="btn-secondary">Ask AI Assistant</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num">1 in 10</div>
+                    <div class="stat-label">Women affected</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">200+</div>
+                    <div class="stat-label">Expert resources</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">24/7</div>
+                    <div class="stat-label">AI support</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-card-stack">
+                <div class="hcard hcard-main">
+                    <div class="card-title">PCOS Awareness</div>
+                    <div class="pcos-ring">
+                        <svg viewBox="0 0 120 120">
+                            <defs>
+                                <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#e8547a" />
+                                    <stop offset="100%" style="stop-color:#c2185b" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="ring-track" cx="60" cy="60" r="54" />
+                            <circle class="ring-fill" cx="60" cy="60" r="54" />
+                        </svg>
+                        <div class="ring-center">
+                            <span class="ring-pct">75%</span>
+                            <span class="ring-lbl">Manageable</span>
+                        </div>
+                    </div>
+                    <p>With the right lifestyle changes and support, most PCOS symptoms can be significantly improved.
+                    </p>
+                    <div style="margin-top:12px;text-align:center;">
+                        <span class="mini-pill">Diet</span>
+                        <span class="mini-pill">Exercise</span>
+                        <span class="mini-pill">Stress Mgmt</span>
+                    </div>
+                </div>
+                <div class="hcard hcard-sub1">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="13" fill="#fce4ec" />
+                            <path d="M14 6c-1.5 2-4 4.5-4 7a4 4 0 008 0c0-2.5-2.5-5-4-7z" fill="#e8547a" />
+                            <path d="M14 17v4" stroke="#c2185b" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="card-val">28 Days</div>
+                    <div class="card-lbl">Seed Cycling</div>
+                </div>
+                <div class="hcard hcard-sub2">
+                    <span class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="13" fill="#fce4ec" />
+                            <rect x="8" y="9" width="12" height="10" rx="3" fill="#e8547a" />
+                            <path d="M11 13h6M11 16h4" stroke="white" stroke-width="1.3" stroke-linecap="round" />
+                            <circle cx="21" cy="10" r="3" fill="#c2185b" />
+                        </svg>
+                    </span>
+                    <div class="card-title">AI Chat</div>
+                    <div class="card-sub">Always available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT PCOS -->
+    <section id="about">
+        <div class="reveal">
+            <span class="section-label">What is PCOS?</span>
+            <h2 class="section-title">Understanding <em>Polycystic Ovary Syndrome</em></h2>
+            <p class="section-desc">PCOS is a common hormonal disorder affecting women of reproductive age, causing a
+                range of symptoms from irregular periods to metabolic challenges. Knowledge is the first step to
+                management.</p>
+        </div>
+
+        <div class="about-grid" style="margin-top:56px;">
+            <div class="about-cards reveal reveal-delay-1">
+                <div class="acard">
+                    <span class="acard-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="17" fill="#fce4ec" />
+                            <circle cx="18" cy="18" r="8" stroke="#e8547a" stroke-width="2" />
+                            <circle cx="18" cy="12" r="2" fill="#e8547a" />
+                            <circle cx="12" cy="18" r="2" fill="#e8547a" />
+                            <circle cx="24" cy="18" r="2" fill="#e8547a" />
+                            <circle cx="18" cy="24" r="2" fill="#e8547a" />
+                            <circle cx="22" cy="13" r="1.5" fill="#c2185b" opacity="0.6" />
+                            <circle cx="13" cy="22" r="1.5" fill="#c2185b" opacity="0.6" />
+                        </svg>
+                    </span>
+                    <div class="acard-title">What Causes PCOS?</div>
+                    <p>Exact causes are unclear, but insulin resistance, excess androgen production, and genetic factors
+                        all play a role in development. Environmental and lifestyle factors also contribute
+                        significantly.</p>
+                </div>
+                <div class="acard">
+                    <span class="acard-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="17" fill="#fce4ec" />
+                            <path d="M10 18h4l2-4 3 8 2-6 2 3 3-3h0" stroke="#e8547a" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <div class="acard-title">Hormonal Imbalance</div>
+                    <p>PCOS disrupts the balance of estrogen, progesterone, and androgens, leading to ovarian cysts and
+                        menstrual irregularities. The LH to FSH ratio is often elevated, impeding normal ovulation.</p>
+                </div>
+                <div class="acard">
+                    <span class="acard-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="17" fill="#fce4ec" />
+                            <rect x="11" y="10" width="14" height="16" rx="2" stroke="#e8547a" stroke-width="2" />
+                            <path d="M14 15h8M14 19h8M14 23h5" stroke="#e8547a" stroke-width="1.5"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <div class="acard-title">Diagnosis</div>
+                    <p>Diagnosed via Rotterdam Criteria — at least 2 of 3: irregular cycles, elevated androgens, or
+                        polycystic ovaries on ultrasound. Blood tests checking testosterone, insulin, and thyroid levels
+                        are key.</p>
+                </div>
+                <div class="acard acard-wide">
+                    <span class="acard-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="17" fill="rgba(255,255,255,0.2)" />
+                            <path d="M12 18l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <div class="acard-title">The Good News</div>
+                    <p>PCOS is highly manageable through lifestyle changes, evidence-based nutrition, stress reduction,
+                        and medical guidance. Studies show that even a 5–10% reduction in body weight can significantly
+                        restore hormonal balance and menstrual regularity. You are not alone — BloomWell is here to
+                        support every step of your journey.</p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-2">
+                <span class="section-label">Common Triggers</span>
+                <h3 class="section-title" style="font-size:1.8rem;">Signs &amp; <em>Symptoms</em></h3>
+                <p class="section-desc" style="margin-bottom:24px;">PCOS manifests differently in every woman.
+                    Recognizing your symptoms is key to seeking appropriate care.</p>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div
+                        style="background:var(--cream);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;border-left:4px solid var(--rose);">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="flex-shrink:0">
+                            <circle cx="14" cy="14" r="13" fill="#fce4ec" />
+                            <rect x="10" y="7" width="8" height="14" rx="2" fill="#e8547a" opacity="0.3" />
+                            <path d="M14 8v5l3 3" stroke="#e8547a" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Irregular Periods</strong>
+                            <p style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;">Infrequent, irregular or
+                                prolonged menstrual cycles are the most common sign. Women may experience fewer than 9
+                                periods per year or gaps of more than 35 days between cycles.</p>
+                        </div>
+                    </div>
+                    <div
+                        style="background:var(--cream);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;border-left:4px solid var(--coral);">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="flex-shrink:0">
+                            <circle cx="14" cy="14" r="13" fill="#fce4ec" />
+                            <path d="M14 8v6m0 0l-3 2m3-2l3 2" stroke="#e8547a" stroke-width="2"
+                                stroke-linecap="round" />
+                            <circle cx="14" cy="19" r="2" fill="#e8547a" />
+                        </svg>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Insulin Resistance</strong>
+                            <p style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;">Cells don't respond well
+                                to insulin, raising blood sugar and increasing diabetes risk. Around 70% of women with
+                                PCOS have some degree of insulin resistance, regardless of body weight.</p>
+                        </div>
+                    </div>
+                    <div
+                        style="background:var(--cream);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;border-left:4px solid #f48fb1;">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="flex-shrink:0">
+                            <circle cx="14" cy="14" r="13" fill="#fce4ec" />
+                            <path d="M9 18c0-3 2-7 5-7s5 4 5 7" stroke="#e8547a" stroke-width="2"
+                                stroke-linecap="round" />
+                            <path d="M11 14c1-2 2-3 3-3" stroke="#c2185b" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Weight Changes</strong>
+                            <p style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;">Unexplained weight gain,
+                                especially around the abdomen, is very common with PCOS. Hormonal imbalances make it
+                                harder to lose weight even with diet and exercise, due to elevated cortisol and impaired
+                                fat metabolism.</p>
+                        </div>
+                    </div>
+                    <div
+                        style="background:var(--cream);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;border-left:4px solid #ba68c8;">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="flex-shrink:0">
+                            <circle cx="14" cy="14" r="13" fill="#fce4ec" />
+                            <path d="M10 10c0-2 1.5-3 4-3s4 1.5 4 4c0 3-4 5-4 5s-4-2-4-6z" stroke="#e8547a"
+                                stroke-width="1.8" fill="none" />
+                            <path d="M14 16v5" stroke="#e8547a" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Hair & Skin Issues</strong>
+                            <p style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;">Excess facial hair
+                                (hirsutism), acne, oily skin, and hair thinning may occur due to elevated androgens.
+                                These symptoms significantly affect self-esteem and quality of life for many women with
+                                PCOS.</p>
+                        </div>
+                    </div>
+                    <div
+                        style="background:var(--cream);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;border-left:4px solid #81c784;">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="flex-shrink:0">
+                            <circle cx="14" cy="14" r="13" fill="#fce4ec" />
+                            <path d="M14 9v5h5" stroke="#e8547a" stroke-width="2" stroke-linecap="round" />
+                            <circle cx="14" cy="14" r="6" stroke="#c2185b" stroke-width="1.5" />
+                        </svg>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Fatigue & Mood Changes</strong>
+                            <p style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;">Chronic fatigue, brain
+                                fog, anxiety, and depression are common in PCOS, linked to hormonal fluctuations and
+                                disrupted sleep patterns. Research shows PCOS women are 3x more likely to experience
+                                anxiety or depression.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="symptoms-strip reveal" style="margin-top:60px;">
+            <h3>All Common Symptoms at a Glance</h3>
+            <div class="symptoms-grid">
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M9 4v4l3 2" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                    </svg> Irregular periods</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <circle cx="9" cy="9" r="4" stroke="white" stroke-width="1.5" />
+                        <circle cx="9" cy="9" r="1.5" fill="white" />
+                    </svg> Ovarian cysts</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M5 9h8M9 5v8" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                    </svg> High androgens</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M6 12c0-2 1-5 3-5s3 3 3 5" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                    </svg> Weight gain</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M6 8c0-1.5 1.3-2.5 3-2.5S12 6.5 12 8c0 2-3 4-3 4S6 10 6 8z" stroke="white"
+                            stroke-width="1.3" />
+                    </svg> Mood changes</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M6 6c1-2 5-2 6 0M9 8v4" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                    </svg> Hair thinning</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M5 13c1-3 2-5 4-5s3 2 4 5" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                        <circle cx="9" cy="6" r="1.5" fill="white" />
+                    </svg> Facial hair (Hirsutism)</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <circle cx="9" cy="8" r="2.5" stroke="white" stroke-width="1.3" />
+                        <circle cx="13" cy="5" r="1.5" fill="white" opacity="0.7" />
+                    </svg> Acne & oily skin</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M5 9h8M6 6l3 3-3 3" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg> Fatigue</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M6 11c1-2 2-4 3-4s2 2 3 4" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                        <circle cx="9" cy="6" r="1.5" fill="white" />
+                    </svg> Fertility issues</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M5 10h8M7 7h4" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                    </svg> Diabetes risk</div>
+                <div class="symptom-tag"><svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.15)" />
+                        <path d="M9 5c-3 0-4 2-4 4s1.5 4 4 4 4-2 4-4-1-4-4-4z" fill="rgba(255,255,255,0.2)" />
+                        <path d="M9 7v2l1 1" stroke="white" stroke-width="1.3" stroke-linecap="round" />
+                    </svg> Heart health risk</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIET & EXERCISE -->
+    <section id="diet">
+        <div class="reveal">
+            <span class="section-label">Nutrition & Movement</span>
+            <h2 class="section-title">Diet, Exercise &amp; <em>Seed Cycling</em></h2>
+            <p class="section-desc">Your daily choices are your most powerful medicine. Discover evidence-based
+                nutrition plans, movement routines, and natural hormone-balancing practices.</p>
+        </div>
+
+        <div class="diet-tabs reveal" style="margin-top:48px;">
+            <button class="dtab active" onclick="switchTab('foods')">✦ Foods to Eat</button>
+            <button class="dtab" onclick="switchTab('avoid')">✕ Foods to Avoid</button>
+            <button class="dtab" onclick="switchTab('plans')">◈ Diet Plans</button>
+            <button class="dtab" onclick="switchTab('seed')">❋ Seed Cycling</button>
+            <button class="dtab" onclick="switchTab('exercise')">↗ Exercise</button>
+        </div>
+
+        <!-- FOODS TO EAT -->
+        <div id="tab-foods" class="tab-content active">
+            <div class="diet-cards">
+                <div class="dcard reveal reveal-delay-1">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&h=200&fit=crop&auto=format"
+                            alt="Leafy Greens" style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Anti-inflammatory</div>
+                        <div class="dcard-title">Leafy Greens & Vegetables</div>
+                        <p>Spinach, kale, broccoli, and Brussels sprouts are rich in magnesium and fiber, helping
+                            regulate blood sugar and reduce inflammation. Aim for 3+ servings daily.</p>
+                        <div class="dcard-pills"><span class="dpill">Low GI</span><span class="dpill">High
+                                Fiber</span><span class="dpill">Anti-inflammatory</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-2">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=400&h=200&fit=crop&auto=format"
+                            alt="Mixed Berries" style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Antioxidant-rich</div>
+                        <div class="dcard-title">Berries & Low-GI Fruits</div>
+                        <p>Blueberries, strawberries, and cherries provide antioxidants that combat oxidative stress, a
+                            major driver of PCOS symptoms. Their low glycemic index prevents insulin spikes.</p>
+                        <div class="dcard-pills"><span class="dpill">Antioxidants</span><span class="dpill">Low
+                                Sugar</span><span class="dpill">Vitamins</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-3">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&h=200&fit=crop&auto=format"
+                            alt="Salmon" style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Healthy Fats</div>
+                        <div class="dcard-title">Fatty Fish & Omega-3s</div>
+                        <p>Salmon, sardines, and mackerel are packed with omega-3 fatty acids that reduce androgen
+                            levels and improve insulin sensitivity. Consume 2–3 servings weekly.</p>
+                        <div class="dcard-pills"><span class="dpill">Omega-3</span><span
+                                class="dpill">Protein</span><span class="dpill">Hormone balance</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-1">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=200&fit=crop&auto=format"
+                            alt="Avocado" style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Healthy Fats</div>
+                        <div class="dcard-title">Avocado & Nuts</div>
+                        <p>Avocados, walnuts, and almonds contain healthy monounsaturated fats that support hormonal
+                            function and reduce inflammation.</p>
+                        <div class="dcard-pills"><span class="dpill">Healthy fats</span><span
+                                class="dpill">Magnesium</span><span class="dpill">Zinc</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-2">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=200&fit=crop&auto=format"
+                            alt="Whole grains quinoa" style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Complex Carbs</div>
+                        <div class="dcard-title">Whole Grains & Legumes</div>
+                        <p>Brown rice, quinoa, oats, lentils, and chickpeas stabilize blood glucose and support
+                            sustained energy without insulin spikes. The high fiber content also feeds beneficial gut
+                            bacteria.</p>
+                        <div class="dcard-pills"><span class="dpill">Slow-release</span><span class="dpill">High
+                                fiber</span><span class="dpill">Protein</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-3">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=200&fit=crop&auto=format"
+                            alt="Yogurt fermented foods"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Probiotics</div>
+                        <div class="dcard-title">Fermented Foods</div>
+                        <p>Greek yogurt, kefir, kimchi, and sauerkraut support gut health, which is closely linked to
+                            hormonal regulation and inflammation. A healthy gut microbiome aids in estrogen metabolism.
+                        </p>
+                        <div class="dcard-pills"><span class="dpill">Probiotics</span><span
+                                class="dpill">Calcium</span><span class="dpill">Gut health</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOODS TO AVOID -->
+        <div id="tab-avoid" class="tab-content">
+            <div class="diet-cards">
+                <div class="dcard reveal">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=200&fit=crop&auto=format"
+                            alt="Sugary foods donuts"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;filter:saturate(0.8);">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag" style="color:#e53935;">High in Sugar</div>
+                        <div class="dcard-title">Refined Sugars & Sweets</div>
+                        <p>Pastries, candies, sodas, and sugary juices spike insulin rapidly, worsening insulin
+                            resistance and hormonal imbalance.</p>
+                        <div class="dcard-pills" style="--rose:#e53935;"><span class="dpill"
+                                style="background:#fce4ec;color:#c62828;">High GI</span><span class="dpill"
+                                style="background:#fce4ec;color:#c62828;">Insulin spike</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-1">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=400&h=200&fit=crop&auto=format"
+                            alt="Fried food"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;filter:saturate(0.8);">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag" style="color:#e65100;">Inflammatory</div>
+                        <div class="dcard-title">Processed & Fried Foods</div>
+                        <p>Trans fats in fried and ultra-processed foods promote inflammation, elevate cortisol, and
+                            worsen PCOS metabolic issues.</p>
+                        <div class="dcard-pills"><span class="dpill" style="background:#fff3e0;color:#e65100;">Trans
+                                fats</span><span class="dpill"
+                                style="background:#fff3e0;color:#e65100;">Inflammation</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-2">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=400&h=200&fit=crop&auto=format"
+                            alt="White bread refined carbs"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;filter:saturate(0.8);">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag" style="color:#303f9f;">Refined Carbs</div>
+                        <div class="dcard-title">White Bread & Pasta</div>
+                        <p>Refined carbohydrates rapidly convert to glucose, creating insulin spikes that trigger more
+                            androgen production.</p>
+                        <div class="dcard-pills"><span class="dpill" style="background:#e8eaf6;color:#283593;">High
+                                GI</span><span class="dpill" style="background:#e8eaf6;color:#283593;">Blood
+                                sugar</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-3">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&h=200&fit=crop&auto=format"
+                            alt="Sugary drinks soda"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;filter:saturate(0.8);">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag" style="color:#00695c;">High-sugar Drinks</div>
+                        <div class="dcard-title">Sugary Drinks & Alcohol</div>
+                        <p>Alcohol and sugary beverages disrupt liver function needed for hormone metabolism and
+                            contribute to weight gain.</p>
+                        <div class="dcard-pills"><span class="dpill" style="background:#e0f7fa;color:#00695c;">Empty
+                                calories</span><span class="dpill" style="background:#e0f7fa;color:#00695c;">Hormone
+                                disruptor</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-1">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&h=200&fit=crop&auto=format"
+                            alt="Full-fat dairy cheese"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;filter:saturate(0.7);">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag" style="color:#616161;">High-fat Dairy</div>
+                        <div class="dcard-title">Full-fat Dairy Products</div>
+                        <p>Some women with PCOS are sensitive to hormones found in dairy. Opt for unsweetened
+                            plant-based alternatives.</p>
+                        <div class="dcard-pills"><span class="dpill" style="background:#f5f5f5;color:#424242;">Limit
+                                intake</span><span class="dpill" style="background:#f5f5f5;color:#424242;">Hormone
+                                sensitivity</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-2">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=200&fit=crop&auto=format"
+                            alt="Coffee caffeine"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;filter:saturate(0.8);">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag" style="color:#7b1fa2;">Stimulants</div>
+                        <div class="dcard-title">Excess Caffeine</div>
+                        <p>High caffeine can raise cortisol levels, disrupting sleep and worsening hormonal imbalances.
+                            Limit to 1–2 cups daily.</p>
+                        <div class="dcard-pills"><span class="dpill"
+                                style="background:#f3e5f5;color:#6a1b9a;">Cortisol</span><span class="dpill"
+                                style="background:#f3e5f5;color:#6a1b9a;">Moderation</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIET PLANS -->
+        <div id="tab-plans" class="tab-content">
+            <div class="diet-cards">
+                <div class="dcard reveal">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&h=200&fit=crop&auto=format"
+                            alt="PCOS anti-inflammatory meal"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Expert Verified</div>
+                        <div class="dcard-title">PCOS Anti-Inflammatory Plan</div>
+                        <p><strong>Breakfast:</strong> Oat porridge with berries + flaxseeds. <strong>Lunch:</strong>
+                            Grilled salmon with quinoa + steamed broccoli. <strong>Dinner:</strong> Lentil soup + whole
+                            grain bread. <strong>Snack:</strong> Handful of walnuts + green tea.</p>
+                        <div class="dcard-pills"><span class="dpill">Low GI</span><span
+                                class="dpill">Anti-inflammatory</span><span class="dpill">Verified ✓</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-1">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=200&fit=crop&auto=format"
+                            alt="Healthy salad meal" style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Hormone Balance</div>
+                        <div class="dcard-title">Hormone-Balancing Meal Plan</div>
+                        <p><strong>Breakfast:</strong> Greek yogurt parfait with chia seeds. <strong>Lunch:</strong>
+                            Mixed greens salad with avocado + chickpeas. <strong>Dinner:</strong> Baked chicken with
+                            sweet potato. <strong>Snack:</strong> Apple slices + almond butter.</p>
+                        <div class="dcard-pills"><span class="dpill">Protein-rich</span><span class="dpill">Hormone
+                                support</span><span class="dpill">Verified ✓</span></div>
+                    </div>
+                </div>
+                <div class="dcard reveal reveal-delay-2">
+                    <div class="dcard-img" style="padding:0;background:none;">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=200&fit=crop&auto=format"
+                            alt="Mediterranean diet" style="width:100%;height:100%;object-fit:cover;border-radius:0;">
+                    </div>
+                    <div class="dcard-body">
+                        <div class="dcard-tag">Weight Management</div>
+                        <div class="dcard-title">Mediterranean-Style PCOS Plan</div>
+                        <p><strong>Breakfast:</strong> Whole wheat toast + poached eggs + tomatoes.
+                            <strong>Lunch:</strong> Tabbouleh + grilled fish. <strong>Dinner:</strong> Roasted
+                            vegetables + hummus + pitta. <strong>Snack:</strong> Olives + feta.
+                        </p>
+                        <div class="dcard-pills"><span class="dpill">Heart-healthy</span><span
+                                class="dpill">Balanced</span><span class="dpill">Verified ✓</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEED CYCLING -->
+        <div id="tab-seed" class="tab-content">
+            <div class="seed-section reveal">
+                <div class="seed-header">
+                    <h3>Seed Cycling for Hormonal Balance</h3>
+                    <p>Seed cycling is a natural dietary practice that uses specific seeds during each phase of your
+                        menstrual cycle to support estrogen and progesterone production. While research is ongoing, many
+                        women report improved symptom management.</p>
+                </div>
+                <div class="seed-phases">
+                    <div class="sphase">
+                        <div class="sphase-header">
+                            <div class="sphase-icon follicular">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.15)" />
+                                    <circle cx="16" cy="16" r="8" fill="rgba(255,255,255,0.3)" />
+                                    <circle cx="16" cy="16" r="4" fill="rgba(255,255,255,0.6)" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="sphase-title">Follicular Phase</div>
+                                <div class="sphase-days">Days 1–14 of your cycle</div>
+                            </div>
+                        </div>
+                        <ul class="seed-list">
+                            <li><strong>Flax Seeds</strong> — 1 tablespoon daily, ground</li>
+                            <li><strong>Pumpkin Seeds</strong> — 1 tablespoon daily</li>
+                            <li>Rich in lignans that support estrogen balance</li>
+                            <li>Zinc in pumpkin seeds primes progesterone</li>
+                            <li>Add to smoothies, yogurt, or salads</li>
+                        </ul>
+                        <div class="seed-benefit"><strong>Supports:</strong> Estrogen production and follicle
+                            development</div>
+                    </div>
+                    <div class="sphase">
+                        <div class="sphase-header">
+                            <div class="sphase-icon luteal">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.08)" />
+                                    <path d="M16 6a10 10 0 010 20 10 10 0 01-7-17" fill="rgba(255,255,255,0.25)" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="sphase-title">Luteal Phase</div>
+                                <div class="sphase-days">Days 15–28 of your cycle</div>
+                            </div>
+                        </div>
+                        <ul class="seed-list">
+                            <li><strong>Sesame Seeds</strong> — 1 tablespoon daily</li>
+                            <li><strong>Sunflower Seeds</strong> — 1 tablespoon daily</li>
+                            <li>Rich in selenium and Vitamin E</li>
+                            <li>Support the corpus luteum function</li>
+                            <li>Sprinkle on meals or blend into sauces</li>
+                        </ul>
+                        <div class="seed-benefit"><strong>Supports:</strong> Progesterone production and PMS relief
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,0.06);border-radius:16px;padding:20px 24px;margin-top:28px;font-size:0.82rem;color:rgba(255,255,255,0.7);line-height:1.6;border:1px solid rgba(255,255,255,0.1);">
+                    <strong style="color:white;">Medical Disclaimer:</strong> Seed cycling is a complementary lifestyle
+                    practice and is not a substitute for medical treatment. Always consult your gynecologist or
+                    endocrinologist before making significant dietary changes.
+                </div>
+            </div>
+        </div>
+
+        <!-- EXERCISE -->
+        <div id="tab-exercise" class="tab-content">
+            <div class="exercise-grid">
+                <div class="excard reveal">
+                    <div
+                        style="width:60px;height:60px;border-radius:16px;overflow:hidden;margin-bottom:16px;flex-shrink:0;">
+                        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=120&h=120&fit=crop&auto=format"
+                            alt="Walking" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="excard-title">Brisk Walking</div>
+                    <p>30 minutes daily of moderate-paced walking improves insulin sensitivity and reduces cortisol
+                        levels significantly. It's the most accessible exercise for PCOS management.</p>
+                    <span class="excard-badge">30 min/day</span>
+                </div>
+                <div class="excard reveal reveal-delay-1">
+                    <div
+                        style="width:60px;height:60px;border-radius:16px;overflow:hidden;margin-bottom:16px;flex-shrink:0;">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=120&h=120&fit=crop&auto=format"
+                            alt="Yoga" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="excard-title">Yoga & Mindfulness</div>
+                    <p>Restorative yoga poses reduce stress hormones, support hormonal regulation, and improve sleep
+                        quality for PCOS. Poses like child's pose and supported bridge are especially beneficial.</p>
+                    <span class="excard-badge">3× / week</span>
+                </div>
+                <div class="excard reveal reveal-delay-2">
+                    <div
+                        style="width:60px;height:60px;border-radius:16px;overflow:hidden;margin-bottom:16px;flex-shrink:0;">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=120&h=120&fit=crop&auto=format"
+                            alt="Strength training" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="excard-title">Strength Training</div>
+                    <p>Resistance training builds lean muscle mass, which dramatically increases insulin sensitivity and
+                        boosts metabolism. Focus on compound movements like squats and deadlifts.</p>
+                    <span class="excard-badge">2-3× / week</span>
+                </div>
+                <div class="excard reveal reveal-delay-3">
+                    <div
+                        style="width:60px;height:60px;border-radius:16px;overflow:hidden;margin-bottom:16px;flex-shrink:0;">
+                        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=120&h=120&fit=crop&auto=format"
+                            alt="Swimming" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="excard-title">Swimming & Cycling</div>
+                    <p>Low-impact cardio reduces inflammation without stressing joints, ideal for women with
+                        PCOS-related weight concerns. Aim for 45-minute sessions for best results.</p>
+                    <span class="excard-badge">45 min sessions</span>
+                </div>
+            </div>
+            <div style="background:linear-gradient(135deg,var(--rose),var(--deep-rose));border-radius:20px;padding:32px;margin-top:32px;color:white;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;"
+                class="reveal">
+                <div style="text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:4px;">
+                        150 min</div>
+                    <div style="font-size:0.8rem;opacity:0.8;">Weekly moderate exercise target</div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:4px;">
+                        43%</div>
+                    <div style="font-size:0.8rem;opacity:0.8;">Reduction in insulin resistance</div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:4px;">
+                        60%</div>
+                    <div style="font-size:0.8rem;opacity:0.8;">Improvement in mood & energy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+        <div class="blog-header reveal">
+            <div>
+                <span class="section-label">Knowledge & Stories</span>
+                <h2 class="section-title">Latest from the <em>Blog</em></h2>
+            </div>
+            <a href="#" class="btn-primary" id="writeBlogBtn" style="font-size:0.85rem;padding:12px 24px;">View All
+                Posts
+                →</a>
+        </div>
+
+        <!-- Live blog grid loaded from backend -->
+        <div id="liveBlogGridLabel" style="display:none;margin-top:40px;margin-bottom:24px;">
+            <span class="section-label">Community Posts</span>
+        </div>
+        <div id="liveBlogGrid" class="blog-grid"></div>
+
+        <!-- Static fallback blogs shown when backend is offline -->
+        <div id="staticBlogGrid" class="blog-grid">
+            <div class="blog-card featured reveal" onclick="openStaticBlog('static1')" style="cursor:pointer;">
+                <div class="blog-img" style="padding:0;background:none;height:220px;">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=280&fit=crop&auto=format"
+                        alt="PCOS Journey" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="blog-body">
+                    <div class="blog-cat">Featured · PCOS Living</div>
+                    <div class="blog-title">My 3-Month PCOS Journey: How Diet & Seed Cycling Changed My Life</div>
+                    <div class="blog-excerpt">A personal account of navigating a PCOS diagnosis and finding community
+                        support.</div>
+                    <div class="blog-meta">
+                        <div class="blog-avatar">SA</div><span>Sarah Ahmed</span><span>·</span><span>8 min read</span>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card reveal reveal-delay-1" onclick="openStaticBlog('static2')" style="cursor:pointer;">
+                <div class="blog-img" style="height:160px;padding:0;background:none;">
+                    <img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=400&h=200&fit=crop&auto=format"
+                        alt="Insulin" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="blog-body">
+                    <div class="blog-cat">Science · Hormones</div>
+                    <div class="blog-title">The Science Behind Insulin Resistance in PCOS</div>
+                    <div class="blog-meta">
+                        <div class="blog-avatar">DR</div><span>Dr. Raza</span><span>·</span><span>5 min</span>
+                    </div>
+                </div>
+            </div>
+            <div class="blog-card reveal reveal-delay-2" onclick="openStaticBlog('static3')" style="cursor:pointer;">
+                <div class="blog-img" style="height:160px;padding:0;background:none;">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=200&fit=crop&auto=format"
+                        alt="Yoga" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="blog-body">
+                    <div class="blog-cat">Wellness · Mind</div>
+                    <div class="blog-title">Stress, Cortisol & PCOS: What Every Woman Should Know</div>
+                    <div class="blog-meta">
+                        <div class="blog-avatar">NA</div><span>Nadia Ali</span><span>·</span><span>4 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="chatbot">
+        <div class="chatbot-wrapper">
+            <div class="reveal">
+                <span class="section-label">AI-Powered Support</span>
+                <h2 class="section-title">Meet <em>BloomBot</em> — Your 24/7 PCOS Companion</h2>
+                <p class="section-desc">Ask any question about PCOS, diet, symptoms, or lifestyle. BloomBot provides
+                    instant, evidence-based guidance powered by verified medical content.</p>
+                <div style="display:flex;flex-direction:column;gap:14px;margin-top:32px;">
+                    <div style="display:flex;align-items:center;gap:14px;">
+                        <div
+                            style="width:44px;height:44px;background:var(--blush);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                <rect x="2" y="3" width="14" height="11" rx="3" stroke="#e8547a" stroke-width="1.8" />
+                                <path d="M6 17l2-3" stroke="#e8547a" stroke-width="1.8" stroke-linecap="round" />
+                                <circle cx="17" cy="6" r="3" fill="#e8547a" opacity="0.8" />
+                            </svg>
+                        </div>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Instant Answers</strong>
+                            <p style="font-size:0.8rem;color:var(--text-soft);">Get reliable PCOS information anytime,
+                                day or night.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:14px;">
+                        <div
+                            style="width:44px;height:44px;background:var(--blush);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                <rect x="3" y="3" width="16" height="16" rx="3" stroke="#e8547a" stroke-width="1.8" />
+                                <path d="M7 11l3 3 5-5" stroke="#e8547a" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Private & Safe</strong>
+                            <p style="font-size:0.8rem;color:var(--text-soft);">Your conversations are private and never
+                                shared.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:14px;">
+                        <div
+                            style="width:44px;height:44px;background:var(--blush);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                                <circle cx="11" cy="11" r="8" stroke="#e8547a" stroke-width="1.8" />
+                                <path d="M11 7v4l3 2" stroke="#e8547a" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div><strong style="font-size:0.9rem;color:var(--text-dark);">Expert-Verified Content</strong>
+                            <p style="font-size:0.8rem;color:var(--text-soft);">All information is reviewed by
+                                gynecologists and dietitians.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="margin-top:28px;padding:16px 20px;background:var(--blush);border-radius:14px;font-size:0.8rem;color:var(--text-mid);border-left:4px solid var(--rose);">
+                    <strong>Suggested questions:</strong><br>
+                    "What foods help with PCOS?"<br>
+                    "How does seed cycling work?"<br>
+                    "Can I manage PCOS without medication?"
+                </div>
+            </div>
+
+            <div class="chat-window reveal reveal-delay-2">
+                <div class="chat-header">
+                    <div class="chat-avatar">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.2)" />
+                            <path d="M14 7c-2 3-4 5.5-4 8a4 4 0 008 0c0-2.5-2-5-4-8z" fill="white" opacity="0.9" />
+                            <circle cx="14" cy="15" r="1.5" fill="rgba(255,255,255,0.6)" />
+                        </svg>
+                    </div>
+                    <div class="chat-info">
+                        <strong>BloomBot</strong>
+                        <span>PCOS AI Assistant</span>
+                    </div>
+                    <div class="chat-status"></div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg bot">
+                        <div class="msg-ico">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <circle cx="9" cy="9" r="8" fill="var(--rose)" />
+                                <path d="M9 4c-1 2-3 3.5-3 5a3 3 0 006 0c0-1.5-2-3-3-5z" fill="white" opacity="0.9" />
+                            </svg>
+                        </div>
+                        <div class="msg-bubble">Hi! I'm BloomBot — I'm here to help you understand PCOS better. Ask me
+                            anything about symptoms, diet, seed cycling, or lifestyle tips!</div>
+                    </div>
+                    <div class="msg user">
+                        <div class="msg-ico">You</div>
+                        <div class="msg-bubble">What are the best foods for PCOS?</div>
+                    </div>
+                    <div class="msg bot">
+                        <div class="msg-ico">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <circle cx="9" cy="9" r="8" fill="var(--rose)" />
+                                <path d="M9 4c-1 2-3 3.5-3 5a3 3 0 006 0c0-1.5-2-3-3-5z" fill="white" opacity="0.9" />
+                            </svg>
+                        </div>
+                        <div class="msg-bubble">Great question! For PCOS, focus on: <br><br>🥬 <strong>Leafy
+                                greens</strong> — reduce inflammation<br>🐟 <strong>Fatty fish</strong> — omega-3s
+                            balance hormones<br>🫐 <strong>Berries</strong> — antioxidants + low GI<br>🥑
+                            <strong>Avocado & nuts</strong> — healthy fats<br>🌾 <strong>Whole grains</strong> — stable
+                            blood sugar<br><br>Avoid refined sugars and processed foods as much as possible!
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask me about PCOS…"
+                        onkeypress="handleChatKey(event)">
+                    <button class="chat-send" onclick="sendMessage()">➤</button>
+                </div>
+                <div class="chat-disclaimer">This is AI guidance only — not medical advice. Please consult your doctor.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTORS / CONSULT -->
+    <section id="doctors">
+        <div class="doctors-intro reveal">
+            <span class="section-label">Expert Care</span>
+            <h2 class="section-title">Consult <em>PCOS Specialists</em></h2>
+            <p class="section-desc">Connect with verified gynecologists, endocrinologists, and registered dietitians
+                who specialize in PCOS management and women's hormonal health.</p>
+        </div>
+
+
+    <!-- DOCTORS GRID — names match database -->
+    <div class="doctors-grid">
+        <div class="doc-card reveal">
+            <div class="doc-avatar" style="background:none;padding:0;overflow:hidden;">
+                <img src="https://www.sims.ie/sites/sims/files/2022-05/220504C-032%20SMALL.jpg" alt="Dr. Sarah Ahmed"
+                    style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            </div>
+            <div class="doc-name">Dr. Sarah Ahmed</div>
+            <div class="doc-spec">Gynecology & PCOS Specialist</div>
+            <div class="doc-rating">★★★★★ (4.9)</div>
+            <button class="doc-btn">Book Consult</button>
+        </div>
+        <div class="doc-card reveal reveal-delay-1">
+            <div class="doc-avatar" style="background:none;padding:0;overflow:hidden;">
+                <img src="https://providers.dartmouth-health.org/sites/default/files/styles/provider_profile_image/public/2024-10/Alvi-Zara-1250.jpg?itok=YLRc6gj-"
+                    alt="Dr. Zara Malik" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            </div>
+            <div class="doc-name">Dr. Zara Malik</div>
+            <div class="doc-spec">Endocrinology</div>
+            <div class="doc-rating">★★★★★ (4.8)</div>
+            <button class="doc-btn">Book Consult</button>
+        </div>
+        <div class="doc-card reveal reveal-delay-2">
+            <div class="doc-avatar" style="background:none;padding:0;overflow:hidden;">
+                <img src="https://mashospital.org/wp-content/uploads/2025/04/Dr-Zara-.jpg" alt="Dr. Hassan Ali"
+                    style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            </div>
+            <div class="doc-name">Dr. Hassan Ali</div>
+            <div class="doc-spec">Reproductive Medicine</div>
+            <div class="doc-rating">★★★★★ (4.7)</div>
+            <button class="doc-btn">Book Consult</button>
+        </div>
+        <div class="doc-card reveal reveal-delay-3">
+            <div class="doc-avatar" style="background:none;padding:0;overflow:hidden;">
+                <img src="https://www.themiamiproject.org/wp-content/uploads/Hassan_Ali_8742-1400x1400-1-500x500.jpg"
+                    alt="Dr. Nadia Khan" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            </div>
+            <div class="doc-name">Dr. Nadia Khan</div>
+            <div class="doc-spec">Nutrition & Integrative Medicine</div>
+            <div class="doc-rating">★★★★★ (4.9)</div>
+            <button class="doc-btn">Book Consult</button>
+        </div>
+    </div>
+
+    <div class="consult-cta reveal" style="margin-top:60px;">
+        <h2>Ready to Take Control of Your Health?</h2>
+        <p>Start your PCOS management journey today with personalized support from expert doctors and our AI
+            companion.</p>
+        <div class="consult-btns">
+            <!--<a href="#" onclick="handleBookAppointment(event)" class="btn-white">Book an Appointment</a>
+                <a href="#chatbot" onclick="handleChatWithBot(event)" class="btn-outline-white">Chat with BloomBot</a>-->
+        </div>
+    </div>
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom:16px;">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 28 28" fill="none">
+                            <path
+                                d="M14 4C14 4 8 8 8 14C8 17.314 10.686 20 14 20C17.314 20 20 17.314 20 14C20 8 14 4 14 4Z"
+                                fill="white" opacity="0.9" />
+                            <circle cx="14" cy="14" r="3" fill="white" opacity="0.5" />
+                            <path d="M14 20V24M10 22H18" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div><span class="logo-text">Bloom<span style="color:var(--rose-light);">Well</span></span></div>
+                </div>
+                <p class="footer-desc">Your trusted companion for PCOS information, lifestyle support, expert guidance,
+                    and holistic wellness. Built with care for every woman's journey.</p>
+                <div class="footer-socials">
+                    <a class="social-btn" href="#blog" title="Blog">✍</a>
+                    <a class="social-btn" href="#chatbot" title="AI Chat">🤖</a>
+                    <a class="social-btn" href="#doctors" title="Doctors">👩‍⚕️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#about">About PCOS</a></li>
+                    <li><a href="#diet">Diet Plans</a></li>
+                    <li><a href="#diet">Seed Cycling</a></li>
+                    <li><a href="#diet">Exercise Guide</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#chatbot">AI Assistant</a></li>
+                    <li><a href="#doctors">Find Doctors</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#"
+                            onclick="showToast('Medical Disclaimer: BloomWell provides information only, not medical advice. Always consult your doctor. 🌸');return false;">Medical
+                            Disclaimer</a></li>
+                    <li><a href="#"
+                            onclick="showToast('BloomWell respects your privacy. We do not sell your data. 🌸');return false;">Privacy
+                            Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 BloomWell — PCOS Information & Lifestyle Support. All rights reserved.</p>
+            <p>Made with <span class="footer-heart">♥</span> by Ariba Ishfaq · IUB Software Engineering</p>
+        </div>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal"
+        style="display:none;position:fixed;inset:0;background:rgba(45,27,46,0.6);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;">
+        <div
+            style="background:white;border-radius:28px;padding:48px 40px;width:100%;max-width:440px;position:relative;box-shadow:0 32px 80px rgba(232,84,122,0.2);margin:20px;">
+            <button onclick="closeAuth()"
+                style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#a0607a;">×</button>
+            <div style="text-align:center;margin-bottom:28px;">
+                <div
+                    style="width:56px;height:56px;background:linear-gradient(135deg,#e8547a,#c2185b);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 4C14 4 8 8 8 14C8 17.314 10.686 20 14 20C17.314 20 20 17.314 20 14C20 8 14 4 14 4Z"
+                            fill="white" opacity="0.9" />
+                        <circle cx="14" cy="14" r="3" fill="white" opacity="0.5" />
+                    </svg>
+                </div>
+                <h2 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:#2d1b2e;" id="authTitle">Welcome
+                    Back 🌸</h2>
+                <p style="color:#a0607a;font-size:0.88rem;margin-top:6px;" id="authSubtitle">Sign in to your BloomWell
+                    account</p>
+            </div>
+            <div id="loginForm">
+                <div style="margin-bottom:16px;"><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Email
+                        Address</label><input id="loginEmail" type="email" placeholder="your@email.com"
+                        style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.9rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+                <div style="margin-bottom:20px;"><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Password</label><input
+                        id="loginPassword" type="password" placeholder="••••••••"
+                        style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.9rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"
+                        onkeydown="if(event.key==='Enter')doLogin()"></div>
+                <div id="loginError"
+                    style="color:#e53935;font-size:0.82rem;margin-bottom:12px;display:none;padding:10px;background:#ffebee;border-radius:8px;">
+                </div>
+                <button onclick="doLogin()" id="loginBtn"
+                    style="width:100%;padding:14px;background:linear-gradient(135deg,#e8547a,#c2185b);color:white;border:none;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;">Sign
+                    In</button>
+                <p style="text-align:center;margin-top:20px;font-size:0.85rem;color:#a0607a;">Don't have an account? <a
+                        onclick="showRegister()" style="color:#e8547a;font-weight:600;cursor:pointer;">Sign Up</a></p>
+            </div>
+            <div id="registerForm" style="display:none;">
+                <div style="margin-bottom:14px;"><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Full
+                        Name</label><input id="regName" type="text" placeholder="Your name"
+                        style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.9rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+                <div style="margin-bottom:14px;"><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Email
+                        Address</label><input id="regEmail" type="email" placeholder="your@email.com"
+                        style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.9rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+                <div style="margin-bottom:20px;"><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Password</label><input
+                        id="regPassword" type="password" placeholder="Min. 8 characters"
+                        style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.9rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+                <div id="regError"
+                    style="color:#e53935;font-size:0.82rem;margin-bottom:12px;display:none;padding:10px;background:#ffebee;border-radius:8px;">
+                </div>
+                <button onclick="doRegister()"
+                    style="width:100%;padding:14px;background:linear-gradient(135deg,#e8547a,#c2185b);color:white;border:none;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;">Create
+                    Account 🌸</button>
+                <p style="text-align:center;margin-top:20px;font-size:0.85rem;color:#a0607a;">Already have an account?
+                    <a onclick="showLogin()" style="color:#e8547a;font-weight:600;cursor:pointer;">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPOINTMENT MODAL -->
+    <div id="appointmentModal"
+        style="display:none;position:fixed;inset:0;background:rgba(45,27,46,0.6);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;overflow-y:auto;padding:20px;">
+        <div
+            style="background:white;border-radius:28px;padding:40px;width:100%;max-width:540px;position:relative;box-shadow:0 32px 80px rgba(232,84,122,0.2);margin:auto;">
+            <button onclick="closeAppointment()"
+                style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#a0607a;">×</button>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#2d1b2e;margin-bottom:6px;">Book
+                Appointment 📅</h2>
+            <p style="color:#a0607a;font-size:0.85rem;margin-bottom:28px;" id="apptDoctorName">with your selected doctor
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                <div><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Your
+                        Name</label><input id="apptName" type="text" placeholder="Full name"
+                        style="width:100%;padding:11px 14px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+                <div><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Phone
+                        Number</label><input id="apptPhone" type="tel" placeholder="+92-300-0000000"
+                        style="width:100%;padding:11px 14px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+            </div>
+            <div style="margin-bottom:16px;"><label
+                    style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Email
+                    Address</label><input id="apptEmail" type="email" placeholder="your@email.com"
+                    style="width:100%;padding:11px 14px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;"
+                    onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                <div><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Appointment
+                        Date</label><input id="apptDate" type="date"
+                        style="width:100%;padding:11px 14px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+                <div><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Preferred
+                        Time</label><input id="apptTime" type="time"
+                        style="width:100%;padding:11px 14px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;"
+                        onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+            </div>
+            <div style="margin-bottom:16px;"><label
+                    style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:8px;">Consultation
+                    Type</label>
+                <div style="display:flex;gap:12px;">
+                    <label
+                        style="flex:1;display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px solid #f8bbd0;border-radius:12px;cursor:pointer;"
+                        id="onlineLabel"><input type="radio" name="apptType" value="online" checked
+                            onchange="selectType('online')" style="accent-color:#e8547a;"><span
+                            style="font-size:0.88rem;font-weight:500;color:#6b3a5a;">💻 Online</span></label>
+                    <label
+                        style="flex:1;display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px solid #f8bbd0;border-radius:12px;cursor:pointer;"
+                        id="offlineLabel"><input type="radio" name="apptType" value="offline"
+                            onchange="selectType('offline')" style="accent-color:#e8547a;"><span
+                            style="font-size:0.88rem;font-weight:500;color:#6b3a5a;">🏥 In-Person</span></label>
+                </div>
+            </div>
+            <div style="margin-bottom:20px;"><label
+                    style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Chief
+                    Complaint</label><textarea id="apptComplaint" placeholder="Describe your main concern..." rows="3"
+                    style="width:100%;padding:11px 14px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;resize:vertical;"
+                    onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></textarea>
+            </div>
+            <div id="apptError"
+                style="color:#e53935;font-size:0.82rem;margin-bottom:12px;display:none;padding:10px;background:#ffebee;border-radius:8px;">
+            </div>
+            <div id="apptSuccess"
+                style="color:#2e7d32;font-size:0.88rem;margin-bottom:12px;display:none;padding:14px;background:#e8f5e9;border-radius:12px;line-height:1.5;">
+            </div>
+            <button onclick="submitAppointment()" id="apptBtn"
+                style="width:100%;padding:14px;background:linear-gradient(135deg,#e8547a,#c2185b);color:white;border:none;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;">Confirm
+                Booking 🌸</button>
+        </div>
+    </div>
+
+    <!-- BLOG WRITE MODAL -->
+    <div id="blogModal"
+        style="display:none;position:fixed;inset:0;background:rgba(45,27,46,0.6);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;overflow-y:auto;padding:20px;">
+        <div
+            style="background:white;border-radius:28px;padding:40px;width:100%;max-width:600px;position:relative;box-shadow:0 32px 80px rgba(232,84,122,0.2);margin:auto;">
+            <button onclick="closeBlog()"
+                style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#a0607a;">×</button>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#2d1b2e;margin-bottom:6px;">Write a
+                Blog Post ✍️</h2>
+            <p style="color:#a0607a;font-size:0.85rem;margin-bottom:28px;">Share your PCOS journey or insights with the
+                community</p>
+            <div style="margin-bottom:16px;"><label
+                    style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Blog
+                    Title</label><input id="blogTitle" type="text" placeholder="e.g. How Seed Cycling Changed My Life"
+                    style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.9rem;outline:none;font-family:'DM Sans',sans-serif;"
+                    onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+            <div style="margin-bottom:16px;"><label
+                    style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Short
+                    Excerpt</label><input id="blogExcerpt" type="text"
+                    placeholder="A brief summary (shown on blog listing)"
+                    style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.9rem;outline:none;font-family:'DM Sans',sans-serif;"
+                    onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></div>
+            <div style="margin-bottom:16px;"><label
+                    style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Cover Image
+                    (optional)</label><input id="blogImageInput" type="file" accept="image/*"
+                    style="width:100%;padding:10px;border:1.5px dashed #f8bbd0;border-radius:12px;font-size:0.85rem;font-family:'DM Sans',sans-serif;cursor:pointer;background:#fff8f9;">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                <div><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Category</label>
+                    <select id="blogCategory"
+                        style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;background:white;">
+                        <option>PCOS Basics</option>
+                        <option>Diet & Nutrition</option>
+                        <option>Exercise & Fitness</option>
+                        <option>Mental Health</option>
+                        <option>Hormonal Health</option>
+                        <option>Seed Cycling</option>
+                        <option>Success Stories</option>
+                        <option>Medical Research</option>
+                        <option>Lifestyle</option>
+                        <option>Recipes</option>
+                    </select>
+                </div>
+                <div><label
+                        style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Status</label>
+                    <select id="blogStatus"
+                        style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;background:white;">
+                        <option value="draft">Save as Draft</option>
+                        <option value="published">Publish Now</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-bottom:20px;"><label
+                    style="font-size:0.82rem;font-weight:600;color:#6b3a5a;display:block;margin-bottom:6px;">Blog
+                    Content</label><textarea id="blogContent" placeholder="Write your full blog post here..." rows="8"
+                    style="width:100%;padding:12px 16px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;outline:none;font-family:'DM Sans',sans-serif;resize:vertical;"
+                    onfocus="this.style.borderColor='#e8547a'" onblur="this.style.borderColor='#f8bbd0'"></textarea>
+            </div>
+            <div id="blogError"
+                style="color:#e53935;font-size:0.82rem;margin-bottom:12px;display:none;padding:10px;background:#ffebee;border-radius:8px;">
+            </div>
+            <div id="blogSuccess"
+                style="color:#2e7d32;font-size:0.88rem;margin-bottom:12px;display:none;padding:14px;background:#e8f5e9;border-radius:12px;">
+            </div>
+            <button onclick="submitBlog()"
+                style="width:100%;padding:14px;background:linear-gradient(135deg,#e8547a,#c2185b);color:white;border:none;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;">Publish
+                Post ✍️</button>
+        </div>
+    </div>
+
+    <!-- BLOG READ MODAL -->
+    <div id="blogReadModal"
+        style="display:none;position:fixed;inset:0;background:rgba(45,27,46,0.7);backdrop-filter:blur(8px);z-index:9999;overflow-y:auto;padding:20px;">
+        <div
+            style="background:white;border-radius:28px;max-width:720px;margin:40px auto;position:relative;box-shadow:0 32px 80px rgba(232,84,122,0.2);">
+            <button onclick="closeBlogRead()"
+                style="position:absolute;top:16px;right:20px;background:rgba(232,84,122,0.1);border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:#e8547a;z-index:10;">×</button>
+            <div id="blogReadImg" style="height:280px;border-radius:28px 28px 0 0;overflow:hidden;background:#fce4ec;">
+                <img id="blogReadImgEl" src="" alt="" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div style="padding:40px;">
+                <div id="blogReadCat"
+                    style="color:#e8547a;font-size:0.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">
+                </div>
+                <h2 id="blogReadTitle"
+                    style="font-family:'Playfair Display',serif;font-size:2rem;color:#2d1b2e;line-height:1.2;margin-bottom:16px;">
+                </h2>
+                <div id="blogReadMeta"
+                    style="display:flex;align-items:center;gap:12px;color:#a0607a;font-size:0.85rem;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid #fce4ec;flex-wrap:wrap;">
+                </div>
+                <div id="blogReadContent" style="color:#6b3a5a;line-height:1.9;font-size:0.95rem;margin-bottom:40px;">
+                </div>
+                <div style="border-top:2px solid #fce4ec;padding-top:32px;">
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:#2d1b2e;margin-bottom:24px;">
+                        Comments 💬</h3>
+                    <div id="commentsContainer" style="margin-bottom:24px;display:flex;flex-direction:column;gap:16px;">
+                    </div>
+                    <div id="commentFormArea"
+                        style="background:#fff8f9;border-radius:16px;padding:20px;border:1px solid #fce4ec;">
+                        <p style="font-size:0.85rem;color:#6b3a5a;margin-bottom:12px;font-weight:600;">Leave a Comment
+                        </p>
+                        <textarea id="commentInput" placeholder="Share your thoughts or experience..." rows="3"
+                            style="width:100%;padding:12px;border:1.5px solid #f8bbd0;border-radius:12px;font-size:0.88rem;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;"
+                            onfocus="this.style.borderColor='#e8547a'"
+                            onblur="this.style.borderColor='#f8bbd0'"></textarea>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+                            <p style="font-size:0.75rem;color:#a0607a;">Inappropriate comments are auto-hidden 🌸</p>
+                            <button onclick="submitComment()"
+                                style="background:linear-gradient(135deg,#e8547a,#c2185b);color:white;border:none;padding:10px 24px;border-radius:50px;font-size:0.88rem;font-weight:600;cursor:pointer;">Post
+                                Comment</button>
+                        </div>
+                    </div>
+                    <div id="commentLoginMsg"
+                        style="display:none;text-align:center;padding:12px;background:#fff0f5;border-radius:12px;margin-top:12px;">
+                        <span style="font-size:0.88rem;color:#6b3a5a;">Please <a onclick="closeBlogRead();openAuth();"
+                                style="color:#e8547a;cursor:pointer;font-weight:600;">sign in</a> to leave a comment
+                            🌸</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast"
+        style="position:fixed;bottom:30px;right:30px;background:#2d1b2e;color:white;padding:14px 22px;border-radius:14px;font-size:0.88rem;z-index:99999;transform:translateY(100px);opacity:0;transition:all 0.4s ease;max-width:320px;line-height:1.5;box-shadow:0 8px 32px rgba(0,0,0,0.25);">
+    </div>
+
+    <script>
+        // ══════════════════════════════════════════════════════════
+        // BLOOMWELL — ALL FUNCTIONS DEFINED BEFORE BEING CALLED
+        // ══════════════════════════════════════════════════════════
+
+        const API = 'http://localhost:5000/api';
+        let authToken = localStorage.getItem('bw_token') || null;
+        let currentUser = JSON.parse(localStorage.getItem('bw_user') || 'null');
+        let selectedDoctorId = null;
+        let chatSessionId = localStorage.getItem('bw_session') || null;
+        let currentBlogId = null;
+        let currentBlogSlug = null;
+
+        // ── STATIC BLOG DATA ──────────────────────────────────────
+        const STATIC_BLOGS = {
+            'static1': {
+                title: "My 3-Month PCOS Journey: How Diet Changed My Life",
+                category: 'PCOS Living', author: 'Sarah Ahmed', readTime: 8,
+                img: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=720&h=300&fit=crop',
+                content: "When I was diagnosed with PCOS three years ago, I felt completely overwhelmed.\n\nThe turning point came when I decided to take control through lifestyle changes. I cut out refined sugars and processed foods, replacing them with whole grains, leafy greens, and anti-inflammatory foods.\n\nSeed cycling made a huge difference. Adding flax and pumpkin seeds during the first half of my cycle, then sesame and sunflower seeds during the second half. Within 3 months, my cycles became regular.\n\nI also started walking 30 minutes daily and added gentle yoga twice a week.\n\nIf you are newly diagnosed, PCOS is manageable. Small consistent changes add up. You are not alone. 🌸",
+                comments: [
+                    { name: 'Fatima R', content: 'This is exactly what I needed to read today. Thank you!', date: '10 May 2026' },
+                    { name: 'Zainab K', content: 'Seed cycling worked wonders for me too!', date: '12 May 2026' }
+                ]
+            },
+            'static2': {
+                title: "The Science Behind Insulin Resistance in PCOS",
+                category: 'Science & Hormones', author: 'Dr. Zara Malik', readTime: 5,
+                img: 'https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=720&h=300&fit=crop',
+                content: "Insulin resistance is one of the most important aspects of PCOS.\n\nIn women with PCOS, elevated insulin stimulates the ovaries to produce more androgens like testosterone. This directly causes irregular periods, acne, and excess hair growth.\n\nAround 70% of women with PCOS have insulin resistance regardless of body weight.\n\nThe good news: a low-glycaemic diet, regular exercise, and stress management can significantly improve insulin sensitivity.",
+                comments: [
+                    { name: 'Hina M', content: 'Finally an explanation that makes sense. Thank you Dr. Malik!', date: '8 May 2026' }
+                ]
+            },
+            'static3': {
+                title: "Stress, Cortisol and PCOS",
+                category: 'Wellness & Mind', author: 'Dr. Nadia Khan', readTime: 4,
+                img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=720&h=300&fit=crop',
+                content: "Stress is not just in your head when you have PCOS. Chronic cortisol stimulates more androgens, promotes insulin resistance, and disrupts sleep.\n\nPractical strategies: 10 minutes daily meditation, deep breathing, gentle yoga, 7-9 hours sleep, limiting caffeine. Your mental health matters just as much. 🌸",
+                comments: []
+            },
+            'static4': {
+                title: "Top 10 Anti-Inflammatory Foods for PCOS",
+                category: 'Diet & Nutrition', author: 'Dr. Nadia Khan', readTime: 7,
+                img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=720&h=300&fit=crop',
+                content: "Inflammation is at the root of many PCOS symptoms. Here are the top 10 foods:\n\n1. Leafy greens - spinach, kale\n2. Berries - low GI, antioxidants\n3. Fatty fish - omega-3s\n4. Turmeric - anti-inflammatory\n5. Avocado - healthy fats\n6. Olive oil - reduces inflammation\n7. Walnuts and almonds\n8. Broccoli - estrogen support\n9. Green tea - improves insulin sensitivity\n10. Ginger - reduces inflammation\n\nAim for 3-4 of these every day. 🌿",
+                comments: [{ name: 'Rabia N', content: 'Saving this list!', date: '13 May 2026' }]
+            },
+            'static5': {
+                title: "Seed Cycling: A Step-by-Step Beginner Guide",
+                category: 'Seed Cycling', author: 'Dr. Sarah Ahmed', readTime: 6,
+                img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=720&h=300&fit=crop',
+                content: "Seed cycling is one of the most accessible ways to support hormonal balance.\n\nFOLLICULAR PHASE (Days 1-14):\n1 tbsp flax seeds + 1 tbsp pumpkin seeds daily\n\nLUTEAL PHASE (Days 15-28):\n1 tbsp sesame seeds + 1 tbsp sunflower seeds daily\n\nAdd to smoothies, yoghurt, or porridge. Grind flax seeds for better absorption.\n\nMost women see results after 3-4 months. Track your cycle in a journal. 🌱",
+                comments: [{ name: 'Amna S', content: 'My cycle is already more regular after 2 months!', date: '14 May 2026' }]
+            }
+        };
+
+        // ── HELPER ────────────────────────────────────────────────
+        function escHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ── DEFAULT BLOG IMAGES BY CATEGORY ──────────────────────
+        function getDefaultBlogImage(category, title) {
+            const t = (title || '').toLowerCase();
+            const c = (category || '').toLowerCase();
+            if (c.includes('seed') || t.includes('seed')) return 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('diet') || c.includes('nutrition') || t.includes('food')) return 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('exercise') || c.includes('fitness') || t.includes('yoga')) return 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('mental') || t.includes('stress') || t.includes('cortisol')) return 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('hormone') || t.includes('insulin') || t.includes('androgen')) return 'https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('success') || t.includes('journey') || t.includes('story')) return 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('recipe') || t.includes('recipe')) return 'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('research') || c.includes('medical') || t.includes('science')) return 'https://images.unsplash.com/photo-1576671081837-49000212a370?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('lifestyle') || t.includes('lifestyle')) return 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=800&h=400&fit=crop&auto=format';
+            if (c.includes('pcos') || t.includes('pcos')) return 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop&auto=format';
+            return 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=400&fit=crop&auto=format';
+        }
+
+        // ── TOAST ─────────────────────────────────────────────────
+        function showToast(msg, ok) {
+            if (ok === undefined) ok = true;
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.style.background = ok ? '#2d1b2e' : '#c62828';
+            t.style.transform = 'translateY(0)'; t.style.opacity = '1';
+            setTimeout(function () { t.style.transform = 'translateY(100px)'; t.style.opacity = '0'; }, 3500);
+        }
+
+        // ── AUTH — DEFINED FIRST ──────────────────────────────────
+        function openAuth() {
+            const m = document.getElementById('authModal');
+            if (m) { m.style.display = 'flex'; showLogin(); }
+        }
+        function closeAuth() {
+            const m = document.getElementById('authModal');
+            if (m) m.style.display = 'none';
+        }
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('authTitle').textContent = 'Welcome Back 🌸';
+            document.getElementById('authSubtitle').textContent = 'Sign in to your BloomWell account';
+            document.getElementById('loginError').style.display = 'none';
+        }
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById('authTitle').textContent = 'Join BloomWell 🌸';
+            document.getElementById('authSubtitle').textContent = 'Create your free account today';
+            document.getElementById('regError').style.display = 'none';
+        }
+
+        // ── BOOKING — DEFINED FIRST ───────────────────────────────
+        function openBooking(doctorName, doctorId) {
+            if (!currentUser) { showToast('Please sign in first 🌸', false); openAuth(); return; }
+            selectedDoctorId = doctorId || null;
+            document.getElementById('apptDoctorName').textContent = 'with ' + (doctorName || 'our specialist');
+            document.getElementById('apptName').value = currentUser.name || '';
+            document.getElementById('apptEmail').value = currentUser.email || '';
+            document.getElementById('apptError').style.display = 'none';
+            document.getElementById('apptSuccess').style.display = 'none';
+            document.getElementById('apptBtn').textContent = 'Confirm Booking 🌸';
+            document.getElementById('apptBtn').style.display = 'block';
+            document.getElementById('apptBtn').disabled = false;
+            document.getElementById('apptDate').min = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentModal').style.display = 'flex';
+        }
+        function closeAppointment() { document.getElementById('appointmentModal').style.display = 'none'; }
+
+        // ── BLOG MODALS — DEFINED FIRST ───────────────────────────
+        function openBlogModal() {
+            if (!currentUser) { openAuth(); return; }
+            document.getElementById('blogError').style.display = 'none';
+            document.getElementById('blogSuccess').style.display = 'none';
+            document.getElementById('blogTitle').value = '';
+            document.getElementById('blogExcerpt').value = '';
+            document.getElementById('blogContent').value = '';
+            document.getElementById('blogModal').style.display = 'flex';
+        }
+        function closeBlog() { document.getElementById('blogModal').style.display = 'none'; }
+        function closeBlogRead() {
+            document.getElementById('blogReadModal').style.display = 'none';
+            document.body.style.overflow = '';
+            currentBlogId = null; currentBlogSlug = null;
+        }
+
+        // ── PINK CTA BUTTONS — DEFINED FIRST ─────────────────────
+        function handleBookAppointment(e) {
+            e.preventDefault();
+            if (!currentUser) { openAuth(); return; }
+            document.getElementById('doctors').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(function () {
+                const btns = document.querySelectorAll('.doc-btn');
+                if (btns.length > 0) btns[0].click();
+                else openBooking('our specialist', null);
+            }, 900);
+        }
+        function handleChatWithBot(e) {
+            e.preventDefault();
+            document.getElementById('chatbot').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(function () {
+                const c = document.getElementById('chatInput');
+                if (c) { c.focus(); c.style.borderColor = '#e8547a'; }
+            }, 800);
+        }
+
+        // ── CURSOR ────────────────────────────────────────────────
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', function (e) {
+            mx = e.clientX; my = e.clientY;
+            if (cursor) cursor.style.transform = 'translate(' + (mx - 6) + 'px,' + (my - 6) + 'px)';
+        });
+        function animRing() {
+            rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+            if (cursorRing) cursorRing.style.transform = 'translate(' + (rx - 18) + 'px,' + (ry - 18) + 'px)';
+            requestAnimationFrame(animRing);
+        }
+        animRing();
+
+        // ── NAVBAR ────────────────────────────────────────────────
+        window.addEventListener('scroll', function () {
+            const n = document.getElementById('navbar');
+            if (n) n.classList.toggle('scrolled', window.scrollY > 50);
+        });
+        function toggleMenu() {
+            const nl = document.getElementById('navLinks');
+            if (nl) nl.classList.toggle('open');
+        }
+        document.querySelectorAll('#navLinks a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                const nl = document.getElementById('navLinks');
+                if (nl) nl.classList.remove('open');
+            });
+        });
+
+        // ── TABS ─────────────────────────────────────────────────
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(function (t) { t.classList.remove('active'); });
+            document.querySelectorAll('.dtab').forEach(function (t) { t.classList.remove('active'); });
+            const tab = document.getElementById('tab-' + id);
+            if (tab) tab.classList.add('active');
+            if (event && event.target) event.target.classList.add('active');
+        }
+
+        // ── SCROLL REVEAL ─────────────────────────────────────────
+        const revealEls = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function (el) { io.observe(el); });
+
+        // ── NOW SAFE TO CALL (all functions defined above) ────────
+        function updateNavbar() {
+            const link = document.querySelector('a.nav-cta');
+            if (!link) return;
+            if (currentUser) {
+                link.textContent = currentUser.name.split(' ')[0] + ' 🌸';
+                link.href = '#doctors'; link.onclick = null;
+            } else {
+                link.textContent = 'Consult Now';
+                link.onclick = function (e) { e.preventDefault(); openAuth(); };
+            }
+        }
+        updateNavbar();
+
+        function updateBlogBtn() {
+            const btn = document.getElementById('writeBlogBtn');
+            if (!btn) return;
+            if (currentUser) {
+                btn.textContent = '✍️ Write a Post';
+                btn.onclick = function (e) { e.preventDefault(); openBlogModal(); };
+            } else {
+                btn.textContent = 'View All Posts →';
+                btn.onclick = function (e) { e.preventDefault(); showToast('Sign in to write a blog post 🌸', false); openAuth(); };
+            }
+        }
+        updateBlogBtn();
+
+        // ── LOGIN / REGISTER ──────────────────────────────────────
+        async function doLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errEl = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+            if (!email || !password) { errEl.textContent = 'Please fill in all fields'; errEl.style.display = 'block'; return; }
+            btn.textContent = 'Signing in...'; btn.disabled = true;
+            try {
+                const res = await fetch(API + '/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+                const data = await res.json();
+                if (data.success) {
+                    authToken = data.token; currentUser = data.data;
+                    localStorage.setItem('bw_token', authToken);
+                    localStorage.setItem('bw_user', JSON.stringify(currentUser));
+                    closeAuth(); updateNavbar(); updateBlogBtn();
+                    showToast('Welcome back, ' + currentUser.name.split(' ')[0] + '! 🌸');
+                } else { errEl.textContent = data.error || 'Login failed'; errEl.style.display = 'block'; }
+            } catch (e) { errEl.textContent = 'Cannot connect to server. Make sure backend is running on port 5000.'; errEl.style.display = 'block'; }
+            btn.textContent = 'Sign In'; btn.disabled = false;
+        }
+
+        async function doRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const errEl = document.getElementById('regError');
+            if (!name || !email || !password) { errEl.textContent = 'Please fill in all fields'; errEl.style.display = 'block'; return; }
+            if (password.length < 8) { errEl.textContent = 'Password must be at least 8 characters'; errEl.style.display = 'block'; return; }
+            try {
+                const res = await fetch(API + '/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password }) });
+                const data = await res.json();
+                if (data.success) {
+                    authToken = data.token; currentUser = data.data;
+                    localStorage.setItem('bw_token', authToken);
+                    localStorage.setItem('bw_user', JSON.stringify(currentUser));
+                    closeAuth(); updateNavbar(); updateBlogBtn();
+                    showToast('Welcome to BloomWell, ' + currentUser.name.split(' ')[0] + '! 🌸');
+                } else { errEl.textContent = data.error || 'Registration failed'; errEl.style.display = 'block'; }
+            } catch (e) { errEl.textContent = 'Cannot connect to server.'; errEl.style.display = 'block'; }
+        }
+
+        // ── STATIC BLOG READER ────────────────────────────────────
+        function openStaticBlog(id) {
+            const blog = STATIC_BLOGS[id];
+            if (!blog) return;
+            currentBlogId = null; currentBlogSlug = null;
+            document.getElementById('blogReadImg').style.display = 'block';
+            document.getElementById('blogReadImgEl').src = blog.img;
+            document.getElementById('blogReadCat').textContent = blog.category;
+            document.getElementById('blogReadTitle').textContent = blog.title;
+            document.getElementById('blogReadMeta').innerHTML =
+                '<div style="width:36px;height:36px;background:linear-gradient(135deg,#e8547a,#c2185b);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;">' + blog.author.substring(0, 2).toUpperCase() + '</div>' +
+                '<span>' + escHtml(blog.author) + '</span><span>·</span><span>' + blog.readTime + ' min read</span>';
+            document.getElementById('blogReadContent').innerHTML = escHtml(blog.content).replace(/\n/g, '<br>');
+            const container = document.getElementById('commentsContainer');
+            if (blog.comments && blog.comments.length > 0) {
+                container.innerHTML = blog.comments.map(function (c) {
+                    return '<div style="background:#fff8f9;border-radius:14px;padding:16px 20px;border:1px solid #fce4ec;">' +
+                        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">' +
+                        '<div style="width:32px;height:32px;background:linear-gradient(135deg,#e8547a,#c2185b);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.75rem;font-weight:700;">' + c.name.substring(0, 2).toUpperCase() + '</div>' +
+                        '<div><div style="font-weight:600;color:#2d1b2e;font-size:0.88rem;">' + escHtml(c.name) + '</div>' +
+                        '<div style="color:#a0607a;font-size:0.75rem;">' + c.date + '</div></div></div>' +
+                        '<div style="color:#6b3a5a;font-size:0.88rem;line-height:1.6;">' + escHtml(c.content) + '</div></div>';
+                }).join('');
+            } else {
+                container.innerHTML = '<p style="color:#a0607a;text-align:center;padding:20px;font-size:0.88rem;">No comments yet. Be the first! 🌸</p>';
+            }
+            if (currentUser) {
+                document.getElementById('commentFormArea').style.display = 'block';
+                document.getElementById('commentLoginMsg').style.display = 'none';
+            } else {
+                document.getElementById('commentFormArea').style.display = 'none';
+                document.getElementById('commentLoginMsg').style.display = 'block';
+            }
+            document.getElementById('blogReadModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ── LIVE BLOG READER ──────────────────────────────────────
+        async function openBlogRead(blogId, slug) {
+            currentBlogId = blogId; currentBlogSlug = slug;
+            document.getElementById('blogReadModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            document.getElementById('blogReadTitle').textContent = 'Loading...';
+            document.getElementById('blogReadContent').innerHTML = '';
+            document.getElementById('commentsContainer').innerHTML = '<p style="color:#a0607a;text-align:center;padding:20px;">Loading...</p>';
+            try {
+                const res = await fetch(API + '/blogs/' + slug);
+                const data = await res.json();
+                if (!data.success) { document.getElementById('blogReadTitle').textContent = 'Could not load blog'; return; }
+                const blog = data.data;
+                document.getElementById('blogReadCat').textContent = blog.category;
+                document.getElementById('blogReadTitle').textContent = blog.title;
+                document.getElementById('blogReadMeta').innerHTML =
+                    '<div style="width:36px;height:36px;background:linear-gradient(135deg,#e8547a,#c2185b);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;">' +
+                    ((blog.author && blog.author.name) ? blog.author.name.substring(0, 2).toUpperCase() : 'BW') + '</div>' +
+                    '<span>' + escHtml((blog.author && blog.author.name) ? blog.author.name : 'BloomWell') + '</span>' +
+                    '<span>·</span><span>' + (blog.readTime || 3) + ' min read</span>' +
+                    '<span>·</span><span>👁 ' + (blog.views || 0) + '</span>' +
+                    '<span>·</span><span>❤️ ' + (blog.likes || 0) + '</span>';
+                if (blog.coverImage) {
+                    document.getElementById('blogReadImg').style.display = 'block';
+                    document.getElementById('blogReadImgEl').src = 'http://localhost:5000' + blog.coverImage;
+                } else { document.getElementById('blogReadImg').style.display = 'none'; }
+                document.getElementById('blogReadContent').innerHTML = escHtml(blog.content).replace(/\n/g, '<br>');
+                if (currentUser) {
+                    document.getElementById('commentFormArea').style.display = 'block';
+                    document.getElementById('commentLoginMsg').style.display = 'none';
+                } else {
+                    document.getElementById('commentFormArea').style.display = 'none';
+                    document.getElementById('commentLoginMsg').style.display = 'block';
+                }
+                renderComments(blog.comments || []);
+            } catch (e) { document.getElementById('blogReadTitle').textContent = 'Error loading blog'; }
+        }
+
+        function renderComments(comments) {
+            const container = document.getElementById('commentsContainer');
+            const approved = comments.filter(function (c) { return c.isApproved !== false; });
+            if (!approved.length) { container.innerHTML = '<p style="color:#a0607a;text-align:center;padding:20px;font-size:0.88rem;">No comments yet. Be the first! 🌸</p>'; return; }
+            container.innerHTML = approved.map(function (c) {
+                return '<div style="background:#fff8f9;border-radius:14px;padding:16px 20px;border:1px solid #fce4ec;">' +
+                    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">' +
+                    '<div style="width:32px;height:32px;background:linear-gradient(135deg,#e8547a,#c2185b);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.75rem;font-weight:700;">' + (c.name || 'U').substring(0, 2).toUpperCase() + '</div>' +
+                    '<div><div style="font-weight:600;color:#2d1b2e;font-size:0.88rem;">' + escHtml(c.name || 'Anonymous') + '</div>' +
+                    '<div style="color:#a0607a;font-size:0.75rem;">' + new Date(c.createdAt).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }) + '</div></div></div>' +
+                    '<div style="color:#6b3a5a;font-size:0.88rem;line-height:1.6;">' + escHtml(c.content) + '</div></div>';
+            }).join('');
+        }
+
+        // ── SUBMIT COMMENT ────────────────────────────────────────
+        async function submitComment() {
+            if (!currentUser) { openAuth(); return; }
+            if (!currentBlogId) { showToast('Comments only on live published posts 🌸', false); return; }
+            const content = document.getElementById('commentInput').value.trim();
+            if (!content) { showToast('Please write a comment first', false); return; }
+            try {
+                const res = await fetch(API + '/blogs/' + currentBlogId + '/comments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+                    body: JSON.stringify({ content })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('commentInput').value = '';
+                    showToast(data.message || 'Comment posted! 🌸');
+                    if (currentBlogSlug) {
+                        const r = await fetch(API + '/blogs/' + currentBlogSlug);
+                        const d = await r.json();
+                        if (d.success) renderComments(d.data.comments || []);
+                    }
+                } else { showToast(data.error || 'Failed to post comment', false); }
+            } catch (e) { showToast('Cannot connect to server', false); }
+        }
+
+        // ── LOAD LIVE BLOGS ───────────────────────────────────────
+        async function loadBlogs() {
+            try {
+                const res = await fetch(API + '/blogs?limit=10&sort=-createdAt');
+                const data = await res.json();
+                const liveGrid = document.getElementById('liveBlogGrid');
+                const staticGrid = document.getElementById('staticBlogGrid');
+                if (data.success && data.data && data.data.length > 0) {
+                    if (liveGrid) {
+                        liveGrid.style.display = 'grid';
+                        liveGrid.innerHTML = data.data.map(function (blog, i) {
+                            const imgSrc = blog.coverImage
+                                ? 'http://localhost:5000' + blog.coverImage
+                                : getDefaultBlogImage(blog.category, blog.title);
+                            return '<div class="blog-card ' + (i === 0 ? 'featured' : '') + ' reveal" onclick="openBlogRead(\'' + blog._id + '\',\'' + blog.slug + '\')" style="cursor:pointer;">' +
+                                '<div class="blog-img" style="height:' + (i === 0 ? '220px' : '160px') + ';padding:0;background:#fce4ec;overflow:hidden;">' +
+                                '<img src="' + imgSrc + '" alt="' + escHtml(blog.title) + '" style="width:100%;height:100%;object-fit:cover;" onerror="this.src=\'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=400&fit=crop\'">' +
+                                '</div><div class="blog-body">' +
+                                '<div class="blog-cat">' + escHtml(blog.category) + '</div>' +
+                                '<div class="blog-title">' + escHtml(blog.title) + '</div>' +
+                                (i === 0 ? '<div class="blog-excerpt">' + escHtml(blog.excerpt || '') + '</div>' : '') +
+                                '<div class="blog-meta"><div class="blog-avatar">' + ((blog.author && blog.author.name) ? blog.author.name.substring(0, 2).toUpperCase() : 'BW') + '</div>' +
+                                '<span>' + escHtml((blog.author && blog.author.name) ? blog.author.name : 'BloomWell') + '</span>' +
+                                '<span>·</span><span>' + (blog.readTime || 3) + ' min read</span>' +
+                                '<span>·</span><span>💬 ' + ((blog.comments || []).length) + '</span></div></div></div>';
+                        }).join('');
+                        liveGrid.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+                    }
+                    if (staticGrid) staticGrid.style.display = 'none';
+                } else {
+                    if (liveGrid) { liveGrid.style.display = 'none'; liveGrid.innerHTML = ''; }
+                    if (staticGrid) staticGrid.style.display = 'grid';
+                }
+            } catch (e) {
+                const liveGrid = document.getElementById('liveBlogGrid');
+                const staticGrid = document.getElementById('staticBlogGrid');
+                if (liveGrid) { liveGrid.style.display = 'none'; liveGrid.innerHTML = ''; }
+                if (staticGrid) staticGrid.style.display = 'grid';
+            }
+        }
+
+        // ── SUBMIT BLOG ───────────────────────────────────────────
+        async function submitBlog() {
+            const title = document.getElementById('blogTitle').value.trim();
+            const excerpt = document.getElementById('blogExcerpt').value.trim();
+            const content = document.getElementById('blogContent').value.trim();
+            const category = document.getElementById('blogCategory').value;
+            const status = document.getElementById('blogStatus').value;
+            const imageInput = document.getElementById('blogImageInput');
+            const imageFile = imageInput ? imageInput.files[0] : null;
+            const errEl = document.getElementById('blogError');
+            const sucEl = document.getElementById('blogSuccess');
+            if (!title || !excerpt || !content) { errEl.textContent = 'Please fill in title, excerpt, and content'; errEl.style.display = 'block'; return; }
+            errEl.style.display = 'none';
+            try {
+                const res = await fetch(API + '/blogs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+                    body: JSON.stringify({ title, excerpt, content, category, status })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    if (imageFile) {
+                        const fd = new FormData(); fd.append('image', imageFile);
+                        await fetch(API + '/blogs/' + data.data._id + '/image', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken }, body: fd });
+                    }
+                    sucEl.innerHTML = '✅ Blog published successfully! 🌸';
+                    sucEl.style.display = 'block';
+                    showToast('Blog post created! 🌸');
+                    setTimeout(async function () { closeBlog(); if (status === 'published') await loadBlogs(); }, 2000);
+                } else { errEl.textContent = data.error || 'Failed to create blog post'; errEl.style.display = 'block'; }
+            } catch (e) { errEl.textContent = 'Cannot connect to server'; errEl.style.display = 'block'; }
+        }
+
+        // ── APPOINTMENT ───────────────────────────────────────────
+        function selectType(type) {
+            document.getElementById('onlineLabel').style.borderColor = type === 'online' ? '#e8547a' : '#f8bbd0';
+            document.getElementById('offlineLabel').style.borderColor = type === 'offline' ? '#e8547a' : '#f8bbd0';
+        }
+        function validateTime() {
+            const dateInput = document.getElementById('apptDate');
+            const timeInput = document.getElementById('apptTime');
+            const today = new Date().toISOString().split('T')[0];
+            if (dateInput.value === today) {
+                const now = new Date(); now.setMinutes(now.getMinutes() + 30);
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                timeInput.min = hh + ':' + mm;
+                if (timeInput.value && timeInput.value < hh + ':' + mm) {
+                    timeInput.value = '';
+                    showToast('Please select a future time', false);
+                }
+            } else { timeInput.min = ''; }
+        }
+        async function submitAppointment() {
+            const name = document.getElementById('apptName').value.trim();
+            const email = document.getElementById('apptEmail').value.trim();
+            const phone = document.getElementById('apptPhone').value.trim();
+            const date = document.getElementById('apptDate').value;
+            const time = document.getElementById('apptTime').value;
+            const typeEl = document.querySelector('input[name="apptType"]:checked');
+            const type = typeEl ? typeEl.value : 'online';
+            const complaint = document.getElementById('apptComplaint').value.trim();
+            const errEl = document.getElementById('apptError');
+            const sucEl = document.getElementById('apptSuccess');
+            const btn = document.getElementById('apptBtn');
+            if (!name || !email || !phone || !date || !time) { errEl.textContent = 'Please fill in all required fields'; errEl.style.display = 'block'; return; }
+            if (!selectedDoctorId) { errEl.textContent = 'Please click Book Consult on a doctor card first'; errEl.style.display = 'block'; return; }
+            if (!authToken) { errEl.textContent = 'Session expired. Please sign in again.'; errEl.style.display = 'block'; closeAppointment(); openAuth(); return; }
+            errEl.style.display = 'none'; btn.textContent = 'Booking...'; btn.disabled = true;
+            try {
+                const res = await fetch(API + '/appointments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+                    body: JSON.stringify({ doctorId: selectedDoctorId, appointmentDate: date, appointmentTime: time, type, patientDetails: { name, email, phone, chiefComplaint: complaint } })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    sucEl.innerHTML = '✅ <strong>Appointment Booked!</strong><br>Booking ID: <strong>' + data.data.bookingId + '</strong><br>Confirmation sent to ' + email + ' 🌸';
+                    sucEl.style.display = 'block'; btn.style.display = 'none';
+                    showToast('Appointment booked! 🌸');
+                } else if (data.error && (data.error.toLowerCase().includes('authoris') || data.error.toLowerCase().includes('token'))) {
+                    errEl.textContent = 'Session expired. Please sign in again.';
+                    errEl.style.display = 'block'; btn.textContent = 'Confirm Booking 🌸'; btn.disabled = false;
+                    setTimeout(function () { closeAppointment(); openAuth(); }, 1500);
+                } else {
+                    errEl.textContent = data.error || 'Booking failed.';
+                    errEl.style.display = 'block'; btn.textContent = 'Confirm Booking 🌸'; btn.disabled = false;
+                }
+            } catch (e) { errEl.textContent = 'Cannot connect to server'; errEl.style.display = 'block'; btn.textContent = 'Confirm Booking 🌸'; btn.disabled = false; }
+        }
+
+        // ── AUTO-LOAD DOCTORS ─────────────────────────────────────
+        async function loadDoctors() {
+            try {
+                const res = await fetch(API + '/doctors');
+                const data = await res.json();
+                if (data.success && data.data.length > 0) {
+                    const nameEls = document.querySelectorAll('.doc-name');
+                    const specEls = document.querySelectorAll('.doc-spec');
+                    const ratingEls = document.querySelectorAll('.doc-rating');
+                    data.data.forEach(function (doc, i) {
+                        if (nameEls[i]) nameEls[i].textContent = doc.name;
+                        if (specEls[i]) specEls[i].textContent = doc.specialization;
+                        if (ratingEls[i]) ratingEls[i].textContent = '★★★★★ (' + doc.rating + ')';
+                    });
+                    document.querySelectorAll('.doc-btn').forEach(function (btn, i) {
+                        const doc = data.data[i];
+                        if (doc) {
+                            const nb = btn.cloneNode(true);
+                            btn.parentNode.replaceChild(nb, btn);
+                            (function (d) { nb.addEventListener('click', function () { openBooking(d.name, d._id); }); })(doc);
+                        }
+                    });
+                }
+            } catch (e) { console.log('Using static doctors'); }
+        }
+
+        // ── BLOOMBOT ─────────────────────────────────────────────
+        const BOT_ICON = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="var(--rose)"/><path d="M9 4c-1 2-3 3.5-3 5a3 3 0 006 0c0-1.5-2-3-3-5z" fill="white" opacity="0.9"/></svg>';
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const messages = document.getElementById('chatMessages');
+            messages.innerHTML += '<div class="msg user"><div class="msg-ico">You</div><div class="msg-bubble">' + escHtml(msg) + '</div></div>';
+            input.value = ''; messages.scrollTop = messages.scrollHeight;
+            const typingId = 'typing_' + Date.now();
+            messages.innerHTML += '<div class="msg bot" id="' + typingId + '"><div class="msg-ico">' + BOT_ICON + '</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div></div>';
+            messages.scrollTop = messages.scrollHeight;
+            try {
+                const headers = { 'Content-Type': 'application/json' };
+                if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+                const res = await fetch(API + '/chat/message', { method: 'POST', headers, body: JSON.stringify({ message: msg, sessionId: chatSessionId }) });
+                const data = await res.json();
+                const typing = document.getElementById(typingId); if (typing) typing.remove();
+                if (data.success) {
+                    chatSessionId = data.data.sessionId; localStorage.setItem('bw_session', chatSessionId);
+                    messages.innerHTML += '<div class="msg bot"><div class="msg-ico">' + BOT_ICON + '</div><div class="msg-bubble">' + data.data.reply.replace(/\n/g, '<br>') + '</div></div>';
+                } else {
+                    messages.innerHTML += '<div class="msg bot"><div class="msg-ico">' + BOT_ICON + '</div><div class="msg-bubble">Sorry, I could not process that. Please try again 🌸</div></div>';
+                }
+            } catch (e) {
+                const typing = document.getElementById(typingId); if (typing) typing.remove();
+                messages.innerHTML += '<div class="msg bot"><div class="msg-ico">' + BOT_ICON + '</div><div class="msg-bubble">' + getLocalReply(msg).replace(/\n/g, '<br>') + '<br><br><small style="opacity:0.6">⚠️ Offline mode</small></div></div>';
+            }
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function getLocalReply(msg) {
+            const m = msg.toLowerCase();
+            if (m.includes('seed')) return '🌱 Seed cycling:\nDays 1-14: Flax + Pumpkin seeds\nDays 15-28: Sesame + Sunflower seeds\nTake for 3+ months!';
+            if (m.includes('diet') || m.includes('food')) return '🥗 Best PCOS foods:\nLeafy greens, berries, fatty fish\nAvocado, nuts, whole grains\nAvoid refined sugars!';
+            if (m.includes('symptom')) return '📋 Common PCOS symptoms:\nIrregular periods, weight gain\nAcne, hair issues, fatigue\nInsulin resistance';
+            if (m.includes('exercise') || m.includes('yoga')) return '🏃 Best exercise:\n150 min/week cardio\nStrength training 2-3x/week\nYoga for stress management';
+            if (m.includes('hormone') || m.includes('insulin')) return '⚗️ PCOS hormones:\nHigh androgens, insulin resistance\nDiet, exercise and sleep help!';
+            if (m.includes('doctor') || m.includes('consult')) return '👩‍⚕️ Book with our PCOS specialists!\nScroll to the Doctors section 🌸';
+            if (m.includes('stress') || m.includes('anxiety')) return '💆 Stress and PCOS:\nTry meditation, deep breathing\nGentle yoga and regular sleep 🌸';
+            return '🌸 Hi! I am BloomBot!\nAsk me about diet, seed cycling,\nexercise, symptoms, or doctors!';
+        }
+
+        function handleChatKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+
+        // ── CLOSE MODALS ON OUTSIDE CLICK ────────────────────────
+        document.getElementById('authModal').addEventListener('click', function (e) { if (e.target === this) closeAuth(); });
+        document.getElementById('appointmentModal').addEventListener('click', function (e) { if (e.target === this) closeAppointment(); });
+        document.getElementById('blogModal').addEventListener('click', function (e) { if (e.target === this) closeBlog(); });
+        document.getElementById('blogReadModal').addEventListener('click', function (e) { if (e.target === this) closeBlogRead(); });
+
+        // ── INIT ─────────────────────────────────────────────────
+        window.addEventListener('load', function () {
+            loadBlogs();
+            loadDoctors();
+        });
+
+    </script>
+</body>
+
+</html>
