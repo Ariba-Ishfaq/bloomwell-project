@@ -1,0 +1,6 @@
+bloomwell-backend/node_modules/
+bloomwell-backend/.env
+bloomwell-backend/uploads/blog-images/*
+!bloomwell-backend/uploads/blog-images/.gitkeep
+*.log
+.DS_Store
